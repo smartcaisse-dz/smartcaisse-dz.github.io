@@ -142,6 +142,25 @@
   .offer li::before { content: "✓ "; color: var(--green); font-weight: 900; }
   .offer .btn { justify-content: center; }
 
+  /* téléchargement */
+  .btn-dl { background: var(--gold); color: var(--navy); box-shadow: 0 10px 30px rgba(245,183,49,.35); }
+  .dl-box { display: grid; grid-template-columns: 1fr 1.05fr; gap: 34px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 34px; }
+  .dl-steps { list-style: none; counter-reset: s; display: grid; gap: 16px; }
+  .dl-steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
+  .dl-steps li::before { content: counter(s); width: 44px; height: 44px; border-radius: 50%; background: var(--navy3); border: 2px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-weight: 900; font-family: "Segoe UI", Arial; }
+  .dl-steps b { display: block; font-size: 1.08rem; }
+  .dl-steps span { color: var(--soft); font-size: .98rem; }
+  .dl-req { color: var(--soft); font-size: .92rem; margin-top: 14px; }
+  .smartscreen { background: #0B5CAD; color: #fff; border-radius: 10px; padding: 22px 24px 18px; font-family: "Segoe UI", Arial, sans-serif; direction: ltr; text-align: left; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
+  .smartscreen h4 { font-size: 1.35rem; font-weight: 600; margin-bottom: 10px; }
+  .smartscreen p { font-size: .9rem; opacity: .92; line-height: 1.5; }
+  .smartscreen .link { display: inline-block; margin-top: 10px; text-decoration: underline; font-weight: 600; outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
+  .smartscreen .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+  .smartscreen .row span { border: 1px solid rgba(255,255,255,.7); padding: 6px 18px; font-size: .9rem; }
+  .smartscreen .row .go { background: #fff; color: #0B5CAD; font-weight: 700; outline: 3px solid var(--gold); outline-offset: 3px; }
+  .ss-note { font-size: .92rem; color: var(--soft); margin-top: 14px; text-align: center; }
+  .ss-note b { color: var(--gold); }
+
   /* FAQ */
   .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
   details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
@@ -174,7 +193,7 @@
 
   @media (max-width: 960px) {
     nav { display: none; }
-    .hero-grid, .feature, .vs, .offers { grid-template-columns: 1fr; }
+    .hero-grid, .feature, .vs, .offers, .dl-box { grid-template-columns: 1fr; }
     .feature:nth-child(even) .shot { order: 0; }
     .pains, .grid-mini, .lessons { grid-template-columns: 1fr 1fr; }
     .device { transform: none; }
@@ -200,6 +219,7 @@
       <a href="#features">المميزات</a>
       <a href="#video">الفيديو</a>
       <a href="#lessons">الدروس</a>
+      <a href="#download">التحميل</a>
       <a href="#offer">العرض</a>
       <a href="#faq">أسئلة شائعة</a>
     </nav>
@@ -217,6 +237,7 @@
         <p class="lead">بيع سريع بالباركود، بيع بالجملة وبالتقسيط، ديون الزبائن، المخزون والمشتريات، وصندوق مضبوط بتقرير Z. كل شيء في برنامج واحد يعمل على حاسوبك حتى بدون إنترنت.</p>
         <div class="cta-row">
           <a class="btn btn-wa wa-link" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.4z"/></svg>جرّبه مجانًا 15 يومًا</a>
+          <a class="btn btn-dl" href="#download">⬇ حمّل التجربة المجانية</a>
           <a class="btn btn-ghost" href="#video">▶ شاهد الفيديو</a>
         </div>
         <div class="trust"><span>بدون بطاقة دفع</span><span>تركيب وتدريب</span><span>دعم عبر واتساب</span></div>
@@ -325,6 +346,37 @@
     </div>
   </section>
 
+  <!-- téléchargement -->
+  <section id="download">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="kicker">جرّب بنفسك</span><h2>حمّل SmartCaisse وجرّبه مجانًا 15 يومًا</h2><p>كل المميزات، بدون بطاقة دفع، وبدون التزام.</p></div>
+      <div class="dl-box reveal">
+        <div>
+          <ol class="dl-steps">
+            <li><div><b>حمّل البرنامج</b><span>ملف التثبيت (حوالي 60 ميغا) من الزر في الأسفل.</span></div></li>
+            <li><div><b>إذا ظهرت رسالة Windows الزرقاء</b><span>اضغط «Informations complémentaires» ثم «Exécuter quand même». هذه رسالة عادية لكل برنامج جديد، والبرنامج آمن.</span></div></li>
+            <li><div><b>ثبّت واختر «متابعة فترة التجربة»</b><span>15 يومًا بكل الخصائص: البيع، المخزون، الديون، التقسيط، غلق الصندوق…</span></div></li>
+            <li><div><b>أعجبك؟ اضغط «اشترِ الآن عبر واتساب» داخل البرنامج</b><span>تصلنا رسالة فيها معرّف جهازك، ونرسل لك مفتاح التفعيل. تبقى كل البيانات التي أدخلتها.</span></div></li>
+          </ol>
+          <div class="cta-row" style="margin-top:24px">
+            <a class="btn btn-dl" href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Setup.exe" rel="nofollow">⬇ تحميل SmartCaisse (Windows)</a>
+            <a class="btn btn-ghost wa-link" href="#">💬 نساعدك في التثبيت</a>
+          </div>
+          <div class="dl-req">يعمل على Windows 10 و 11 (64 بت). لا يحتاج إنترنت للعمل.</div>
+        </div>
+        <div>
+          <div class="smartscreen" aria-hidden="true">
+            <h4>Windows a protégé votre ordinateur</h4>
+            <p>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue…</p>
+            <span class="link">Informations complémentaires</span>
+            <div class="row"><span class="go">Exécuter quand même</span><span>Ne pas exécuter</span></div>
+          </div>
+          <div class="ss-note">اضغط <b>Informations complémentaires</b> ثم <b>Exécuter quand même</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- offre -->
   <section id="offer">
     <div class="wrap">
@@ -333,7 +385,7 @@
         <div class="offer reveal">
           <h3>التجربة المجانية</h3><div class="price">0 دج</div>
           <ul><li>15 يومًا بكل المميزات</li><li>بدون بطاقة دفع وبدون التزام</li><li>بياناتك تبقى عند التفعيل</li></ul>
-          <a class="btn btn-ghost wa-link" href="#">اطلب التجربة</a>
+          <a class="btn btn-dl" href="#download">⬇ حمّل التجربة</a>
         </div>
         <div class="offer main reveal">
           <h3>الترخيص الكامل</h3><div class="price">اطلب السعر</div>
@@ -353,7 +405,8 @@
         <details class="reveal"><summary>ما العتاد الذي أحتاجه؟</summary><p>حاسوب بنظام Windows يكفي. يمكنك إضافة قارئ باركود وطابعة تذاكر حرارية 80 مم وطابعة A4.</p></details>
         <details class="reveal"><summary>هل تضيع بياناتي إذا تعطّل الحاسوب؟</summary><p>لا، إذا فعّلت النسخ الاحتياطي. البرنامج يحفظ نسخة كل يوم، ويمكنه رفع نسخة مشفّرة إلى Google Drive أو OneDrive لاسترجاع كل شيء على حاسوب جديد.</p></details>
         <details class="reveal"><summary>هل يمكن لكل بائع حساب خاص؟</summary><p>نعم. حساب للمسيّر بكل الصلاحيات، وحساب لكل بائع. العمليات الحساسة مثل السحب من الصندوق تحتاج موافقة المسيّر.</p></details>
-        <details class="reveal"><summary>كيف تعمل التجربة المجانية؟</summary><p>راسلنا على واتساب، نرسل لك البرنامج ونساعدك في التثبيت. تجرّبه 15 يومًا بكل المميزات، وعند التفعيل تبقى كل بياناتك.</p></details>
+        <details class="reveal"><summary>ظهرت رسالة «Windows a protégé votre ordinateur»، هل البرنامج آمن؟</summary><p>نعم. تظهر هذه الرسالة لكل برنامج جديد غير معروف بعد لدى Microsoft. اضغط «Informations complémentaires» ثم «Exécuter quand même». وإذا احتجت مساعدة راسلنا على واتساب.</p></details>
+        <details class="reveal"><summary>كيف تعمل التجربة المجانية؟</summary><p>حمّل البرنامج من قسم «التحميل» وثبّته. تجرّبه 15 يومًا بكل المميزات بدون أي مفتاح. إذا أعجبك، اضغط «اشترِ الآن عبر واتساب» داخل البرنامج فنرسل لك مفتاح التفعيل، وتبقى كل بياناتك. وإذا فضّلت، نساعدك في التثبيت عبر واتساب.</p></details>
       </div>
     </div>
   </section>
