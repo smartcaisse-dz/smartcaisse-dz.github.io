@@ -137,6 +137,13 @@
   .offer.main { border: 2px solid var(--gold); background: linear-gradient(160deg, rgba(245,183,49,.10), rgba(255,255,255,.03)); position: relative; }
   .offer.main::before { content: "الأكثر طلبًا"; position: absolute; top: -15px; right: 26px; background: var(--gold); color: var(--navy); font-weight: 900; padding: 3px 16px; border-radius: 999px; font-size: .9rem; }
   .offer h3 { font-size: 1.5rem; font-weight: 900; }
+  .offers.three { grid-template-columns: repeat(3, 1fr); max-width: 1120px; align-items: stretch; }
+  .offer .who { color: var(--soft); font-size: .95rem; min-height: 2.8em; margin-top: 4px; }
+  .offer .per { color: var(--soft); font-size: .85rem; margin: -10px 0 16px; }
+  .offer li.no { color: rgba(169,182,202,.45); text-decoration: line-through; }
+  .offer li.no::before { content: "✗ "; color: rgba(239,68,68,.6); }
+  .offers.three .offer.main { transform: scale(1.04); box-shadow: 0 24px 60px rgba(0,0,0,.4); }
+  .perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 26px; margin-top: 34px; color: var(--soft); font-weight: 700; font-size: .98rem; }
   .offer .price { font-size: 2rem; font-weight: 900; color: var(--gold); margin: 8px 0 16px; }
   .offer ul { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; flex: 1; }
   .offer li::before { content: "✓ "; color: var(--green); font-weight: 900; }
@@ -194,6 +201,8 @@
   @media (max-width: 960px) {
     nav { display: none; }
     .hero-grid, .feature, .vs, .offers, .dl-box { grid-template-columns: 1fr; }
+    .offers.three { grid-template-columns: 1fr; }
+    .offers.three .offer.main { transform: none; }
     .feature:nth-child(even) .shot { order: 0; }
     .pains, .grid-mini, .lessons { grid-template-columns: 1fr 1fr; }
     .device { transform: none; }
@@ -379,18 +388,32 @@
   <!-- offre -->
   <section id="offer">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">العرض</span><h2>جرّب أولًا، ثم قرّر بثقة</h2><p>ثلاث نسخ تناسب نشاطك: Essentiel للمحلات الصغيرة، وPro للجملة والمحلات المتوسطة، وFacilité للبيع بالتقسيط.</p></div>
-      <div class="offers">
+      <div class="sec-head reveal"><span class="kicker">الأسعار</span><h2>نسخة لكل نشاط، بسعر واضح</h2><p>ترخيص دائم تدفعه مرة واحدة. جرّب أي نسخة مجانًا لمدة 15 يومًا قبل أن تقرّر.</p></div>
+      <div class="offers three">
         <div class="offer reveal">
-          <h3>التجربة المجانية</h3><div class="price">0 دج</div>
-          <ul><li>15 يومًا بكل المميزات</li><li>دون بطاقة دفع ودون التزام</li><li>بياناتك محفوظة عند التفعيل</li></ul>
-          <a class="btn btn-dl" href="#download">⬇ حمّل التجربة</a>
+          <h3>Essentiel</h3><div class="who">للمحلات الصغيرة: مواد غذائية، مكتبات، ملابس</div>
+          <div class="price"><span class="ltr">19 000</span> دج</div><div class="per">ترخيص دائم · دفعة واحدة</div>
+          <ul><li class="">البيع السريع بالباركود</li><li class="">المخزون والمشتريات والموردون</li><li class="">الزبائن والديون</li><li class="">غلق الصندوق وتقرير Z والمصاريف</li><li class="">النسخ الاحتياطي على الجهاز</li><li class="no">البيع بالجملة والتقارير</li><li class="no">البيع بالتقسيط</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Essentiel." href="#">اختر Essentiel</a>
         </div>
+
         <div class="offer main reveal">
-          <h3>الترخيص الدائم</h3><div class="price">حسب نشاطك</div>
-          <ul><li>النسخة المناسبة لمحلّك: Essentiel أو Pro أو Facilité</li><li>تثبيت البرنامج وتدريبك وتدريب البائعين</li><li>تحديثات تلقائية</li><li>دعم عبر الهاتف وواتساب</li></ul>
-          <a class="btn btn-wa wa-link" href="#">اطلب عرض السعر</a>
+          <h3>Pro</h3><div class="who">للمحلات المتوسطة والجملة ونصف الجملة</div>
+          <div class="price"><span class="ltr">35 000</span> دج</div><div class="per">ترخيص دائم · دفعة واحدة</div>
+          <ul><li class="">كل ما في Essentiel</li><li class="">البيع بالجملة: F10 والكرتونة وأسعار الجملة</li><li class="">المرتجعات والضمان بالرقم التسلسلي</li><li class="">التقارير والربح الشهري</li><li class="">النسخ السحابي المشفّر</li><li class="">عدة مستخدمين بصلاحيات</li><li class="no">البيع بالتقسيط</li></ul>
+          <a class="btn btn-wa wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Pro." href="#">اختر Pro</a>
         </div>
+
+        <div class="offer reveal">
+          <h3>Facilité</h3><div class="who">للكهرومنزلي والأثاث وكل بيع بالتقسيط</div>
+          <div class="price"><span class="ltr">55 000</span> دج</div><div class="per">ترخيص دائم · دفعة واحدة</div>
+          <ul><li class="">كل ما في Pro</li><li class="">عقود التقسيط وجدول أقساط آلي</li><li class="">تنبيهات الأقساط المتأخرة</li><li class="">شيكات الضمان واقتطاعات CCP</li><li class="">تذكير الزبائن عبر واتساب</li><li class="">إمكانية الدفع على دفعتين</li></ul>
+          <a class="btn btn-ghost wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Facilité." href="#">اختر Facilité</a>
+        </div>
+
+      </div>
+      <div class="perks reveal">
+        <span>🎁 تجربة مجانية 15 يومًا</span><span>🛠️ التثبيت والتدريب مشمولان</span><span>🔄 سنة أولى من الدعم والتحديثات مجانًا</span><span>⬆️ الترقية بدفع الفرق فقط</span><span>🖥️ جهاز إضافي بنصف السعر</span>
       </div>
     </div>
   </section>
@@ -404,7 +427,7 @@
         <details class="reveal"><summary>ما الأجهزة التي أحتاجها؟</summary><p>حاسوب بنظام Windows يكفي للبدء. ويمكن إضافة قارئ باركود وطابعة تذاكر حرارية 80 مم وطابعة A4.</p></details>
         <details class="reveal"><summary>ماذا يحدث لبياناتي إذا تعطّل الحاسوب؟</summary><p>يحفظ البرنامج نسخة احتياطية كل يوم، ويمكنه رفع نسخة مشفّرة إلى Google Drive أو OneDrive، فتسترجع كل شيء على حاسوب جديد.</p></details>
         <details class="reveal"><summary>هل يمكن لكل بائع أن يملك حسابًا خاصًا؟</summary><p>نعم. حساب للمسيّر بكل الصلاحيات، وحساب لكل بائع بصلاحيات محدّدة. والعمليات الحساسة، كالسحب من الصندوق، تتطلب موافقة المسيّر.</p></details>
-        <details class="reveal"><summary>ما الفرق بين النسخ الثلاث؟</summary><p><b>Essentiel</b>: البيع والمخزون والمشتريات والديون وغلق الصندوق. <b>Pro</b>: تضيف البيع بالجملة، والمرتجعات والضمان، والتقارير والأرباح، والنسخ السحابي، وتعدّد المستخدمين. <b>Facilité</b>: تضيف البيع بالتقسيط والشيكات واقتطاعات CCP والتذكير عبر واتساب. ويمكنك الترقية في أي وقت مع الاحتفاظ بكل بياناتك.</p></details>
+        <details class="reveal"><summary>ما الفرق بين النسخ الثلاث؟</summary><p><b>Essentiel</b>: البيع والمخزون والمشتريات والديون وغلق الصندوق. <b>Pro</b>: تضيف البيع بالجملة، والمرتجعات والضمان، والتقارير والأرباح، والنسخ السحابي، وتعدّد المستخدمين. <b>Facilité</b>: تضيف البيع بالتقسيط والشيكات واقتطاعات CCP والتذكير عبر واتساب. الأسعار: 19 000 دج و35 000 دج و55 000 دج، ترخيصًا دائمًا يُدفع مرة واحدة. ويمكنك الترقية في أي وقت بدفع الفرق فقط، مع الاحتفاظ بكل بياناتك.</p></details>
         <details class="reveal"><summary>ظهرت نافذة «Windows a protégé votre ordinateur»، فهل البرنامج آمن؟</summary><p>نعم. تظهر هذه النافذة مع البرامج الحديثة التي لم يتعرّف عليها Windows بعد. اختر «Informations complémentaires» ثم «Exécuter quand même»، ونحن جاهزون لمساعدتك عبر واتساب.</p></details>
         <details class="reveal"><summary>كيف تعمل التجربة المجانية؟</summary><p>حمّل البرنامج وثبّته، ثم استخدمه 15 يومًا بكل مميزاته دون أي رخصة. وعندما تقرّر الشراء، اضغط «اشترِ الآن عبر واتساب» داخل البرنامج، فتصلك رخصة التفعيل وتبقى كل بياناتك.</p></details>
       </div>
@@ -435,7 +458,7 @@
   // numéro WhatsApp unique pour tous les boutons
   const WA = "213554761491";
   const msg = encodeURIComponent("السلام عليكم، أودّ الاستفسار عن برنامج SmartCaisse.");
-  document.querySelectorAll(".wa-link").forEach(a => { a.href = `https://wa.me/${WA}?text=${msg}`; a.target = "_blank"; a.rel = "noopener"; });
+  document.querySelectorAll(".wa-link").forEach(a => { a.href = `https://wa.me/${WA}?text=${a.dataset.msg ? encodeURIComponent(a.dataset.msg) : msg}`; a.target = "_blank"; a.rel = "noopener"; });
   document.getElementById("year").textContent = new Date().getFullYear();
 
   // dessin des leçons
