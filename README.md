@@ -1,0 +1,1 @@
+﻿# SmartCaisse - site
