@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SmartCaisse | نظام الكاشير والتسيير التجاري للمحلات في الجزائر</title>
-<meta name="description" content="SmartCaisse نظام كاشير وتسيير تجاري جزائري: بيع سريع بالباركود، بيع بالجملة وبالتقسيط، متابعة الديون والمخزون، غلق صندوق بتقرير Z، ونسخ سحابي مشفّر. جرّبه مجانًا لمدة 15 يومًا.">
+<meta name="description" content="SmartCaisse نظام كاشير وتسيير تجاري جزائري: بيع سريع بالباركود، بيع بالجملة وبالتقسيط، متابعة الديون والمخزون، غلق صندوق بتقرير Z، ونسخ سحابي مشفّر، ومستشار ذكي للمحل، وميزان إلكتروني، وعروض ونقاط وفاء. يعمل على Windows 7 إلى 11. جرّبه مجانًا لمدة 15 يومًا.">
 <meta property="og:title" content="SmartCaisse | محلّك تحت السيطرة من شاشة واحدة">
 <meta property="og:description" content="البيع والمخزون والديون والتقسيط وغلق الصندوق في نظام واحد. جرّبه مجانًا لمدة 15 يومًا.">
 <meta property="og:image" content="img/og.jpg">
@@ -108,6 +108,9 @@
   .mini .ic { font-size: 1.7rem; margin-bottom: 8px; }
   .mini h4 { font-weight: 800; font-size: 1.08rem; }
   .mini p { color: var(--soft); font-size: .93rem; }
+  .news { background: linear-gradient(180deg, transparent, rgba(16,185,129,.06) 30%, rgba(16,185,129,.06) 70%, transparent); }
+  .news .mini { border-color: rgba(16,185,129,.28); }
+  .new-badge { display: inline-block; vertical-align: middle; background: var(--green); color: #fff; font-size: .8rem; font-weight: 800; padding: 2px 12px; border-radius: 999px; margin-right: 8px; }
 
   /* avant / après */
   .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
@@ -238,6 +241,7 @@
     <a class="brand" href="#"><img class="logo" src="img/logo_180.png" alt="SmartCaisse"><span>Smart<b>Caisse</b></span></a>
     <nav>
       <a href="#features">المميزات</a>
+      <a href="#new">الجديد</a>
       <a href="#video">الفيديو</a>
       <a href="#lessons">الدروس</a>
       <a href="#download">التحميل</a>
@@ -332,6 +336,12 @@
         <div class="shot"><img src="img/achat_drop.jpg" alt="المشتريات والمخزون في SmartCaisse" loading="lazy"></div>
       </div>
 
+      <div class="feature reveal">
+        <div><span class="num">7</span><h3>مستشار المحل <span class="new-badge">جديد</span></h3><p>برنامجك يحلّل محلّك كل يوم ويقول لك ماذا تفعل.</p>
+          <ul><li>المنتجات التي ستنفد خلال أسبوع، والكمية المقترح طلبها</li><li>الزبائن الذين لم يدفعوا منذ 30 يومًا، ومجموع ما عليهم</li><li>أكثر المنتجات ربحًا، والسلع الراكدة، وتطوّر مبيعات الأسبوع</li></ul></div>
+        <div class="shot"><img src="img/advisor.jpg" alt="مستشار المحل في SmartCaisse" loading="lazy"></div>
+      </div>
+
       <div class="grid-mini" style="margin-top:30px">
         <div class="mini reveal"><div class="ic">↩️</div><h4>المرتجعات</h4><p>إرجاع بالسعر الحقيقي مع إشعار دائن (Avoir) مرقّم.</p></div>
         <div class="mini reveal"><div class="ic">🛡️</div><h4>الضمان</h4><p>التحقق من الضمان بالرقم التسلسلي في ثوانٍ.</p></div>
@@ -341,6 +351,27 @@
         <div class="mini reveal"><div class="ic">🖨️</div><h4>الطباعة</h4><p>تذاكر حرارية 80 مم وفواتير A4 احترافية.</p></div>
         <div class="mini reveal"><div class="ic">🔄</div><h4>تحديثات تلقائية</h4><p>تصلك التحسينات الجديدة دون أي تدخل منك.</p></div>
         <div class="mini reveal"><div class="ic">📴</div><h4>يعمل دون إنترنت</h4><p>يعمل محليًا على حاسوبك، بسرعة وأمان.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- nouveautés -->
+  <section id="new" class="news">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="kicker">جديد الإصدار 2.8</span><h2>12 ميزة جديدة، مجانًا لكل زبائننا</h2><p>تصلك تلقائيًا عبر التحديث، دون أن تفقد أي معلومة.</p></div>
+      <div class="grid-mini">
+        <div class="mini reveal"><div class="ic">⚖️</div><h4>الميزان وشاشة الزبون</h4><p>قراءة باركود الميزان بالوزن أو بالسعر، وشاشة ثانية يرى عليها الزبون المبلغ.</p></div>
+        <div class="mini reveal"><div class="ic">🎁</div><h4>العروض ونقاط الوفاء</h4><p>تخفيضات تُطبَّق تلقائيًا، ونقاط يجمعها الزبون ويستعملها في مشترياته.</p></div>
+        <div class="mini reveal"><div class="ic">🛠️</div><h4>ورشة الصيانة</h4><p>وصل إصلاح مرقّم، ومتابعة الحالة، وتسبيق، وإشعار الزبون عبر واتساب.</p></div>
+        <div class="mini reveal"><div class="ic">🏷️</div><h4>ملصقات الباركود والأسعار</h4><p>اطبع ملصقات منتجاتك، مع باركود داخلي تلقائي للسلع التي لا تحمل باركود.</p></div>
+        <div class="mini reveal"><div class="ic">🔎</div><h4>بحث ذكي</h4><p>يجد المنتج أو الزبون حتى مع خطأ في الكتابة أو اختلاف الهمزة.</p></div>
+        <div class="mini reveal"><div class="ic">📈</div><h4>حماية هامش الربح</h4><p>تنبيه عند البيع تحت الهامش الأدنى، وحساب السعر من نسبة الربح.</p></div>
+        <div class="mini reveal"><div class="ic">🔐</div><h4>صلاحيات دقيقة</h4><p>حدّد لكل بائع ما يمكنه فعله: التخفيض، والخسائر، وكل قائمة على حدة.</p></div>
+        <div class="mini reveal"><div class="ic">🧾</div><h4>سجلّ نشاط غير قابل للتزوير</h4><p>كل عملية حساسة موقّعة ومتسلسلة، مع زر للتحقق من سلامة السجلّ.</p></div>
+        <div class="mini reveal"><div class="ic">💾</div><h4>إصلاح تلقائي للبيانات</h4><p>نقطة استرجاع قبل كل تحديث أو استيراد، وفحص للبيانات عند كل تشغيل.</p></div>
+        <div class="mini reveal"><div class="ic">✈️</div><h4>نسخة يومية على تيليغرام</h4><p>نسخة مشفّرة من بياناتك تصلك على تيليغرام كل يوم.</p></div>
+        <div class="mini reveal"><div class="ic">🌙</div><h4>الوضع الليلي</h4><p>واجهة داكنة مريحة للعين في ساعات العمل الطويلة.</p></div>
+        <div class="mini reveal"><div class="ic">❓</div><h4>مساعدة بالفيديو (F1)</h4><p>اضغط F1 في أي نافذة لتشاهد درسًا قصيرًا يشرحها.</p></div>
       </div>
     </div>
   </section>
@@ -413,7 +444,7 @@
         <div class="offer main reveal">
           <h3>Pro</h3><div class="who">للمحلات المتوسطة والجملة ونصف الجملة</div>
           <div class="price"><span class="ltr">35 000</span> دج</div><div class="per">ترخيص دائم · دفعة واحدة</div>
-          <ul><li class="">كل ما في Essentiel</li><li class="">البيع بالجملة: F10 والكرتونة وأسعار الجملة</li><li class="">المرتجعات والضمان بالرقم التسلسلي</li><li class="">التقارير والربح الشهري</li><li class="">النسخ السحابي المشفّر</li><li class="">عدة مستخدمين بصلاحيات</li><li class="no">البيع بالتقسيط</li></ul>
+          <ul><li class="">كل ما في Essentiel</li><li class="">البيع بالجملة: F10 والكرتونة وأسعار الجملة</li><li class="">المرتجعات والضمان بالرقم التسلسلي</li><li class="">التقارير والربح الشهري</li><li class="">النسخ السحابي المشفّر</li><li class="">عدة مستخدمين بصلاحيات دقيقة</li><li class="">ورشة الصيانة (SAV)</li><li class="no">البيع بالتقسيط</li></ul>
           <a class="btn btn-wa wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Pro." href="#">اختر Pro</a>
         </div>
 
@@ -438,9 +469,11 @@
       <div class="faq">
         <details class="reveal"><summary>هل يحتاج البرنامج إلى الإنترنت؟</summary><p>لا. يعمل SmartCaisse محليًا على حاسوبك. ويُستعمل الإنترنت فقط للنسخ السحابي والتحديثات.</p></details>
         <details class="reveal"><summary>ما الأجهزة التي أحتاجها؟</summary><p>حاسوب بنظام Windows يكفي للبدء. ويمكن إضافة قارئ باركود وطابعة تذاكر حرارية 80 مم وطابعة A4.</p></details>
-        <details class="reveal"><summary>ماذا يحدث لبياناتي إذا تعطّل الحاسوب؟</summary><p>يحفظ البرنامج نسخة احتياطية كل يوم، ويمكنه رفع نسخة مشفّرة إلى Google Drive أو OneDrive، فتسترجع كل شيء على حاسوب جديد.</p></details>
-        <details class="reveal"><summary>هل يمكن لكل بائع أن يملك حسابًا خاصًا؟</summary><p>نعم. حساب للمسيّر بكل الصلاحيات، وحساب لكل بائع بصلاحيات محدّدة. والعمليات الحساسة، كالسحب من الصندوق، تتطلب موافقة المسيّر.</p></details>
-        <details class="reveal"><summary>ما الفرق بين النسخ الثلاث؟</summary><p><b>Essentiel</b>: البيع والمخزون والمشتريات والديون وغلق الصندوق. <b>Pro</b>: تضيف البيع بالجملة، والمرتجعات والضمان، والتقارير والأرباح، والنسخ السحابي، وتعدّد المستخدمين. <b>Facilité</b>: تضيف البيع بالتقسيط والشيكات واقتطاعات CCP والتذكير عبر واتساب. الأسعار: 19 000 دج و35 000 دج و55 000 دج، ترخيصًا دائمًا يُدفع مرة واحدة. ويمكنك الترقية في أي وقت بدفع الفرق فقط، مع الاحتفاظ بكل بياناتك.</p></details>
+        <details class="reveal"><summary>ماذا يحدث لبياناتي إذا تعطّل الحاسوب؟</summary><p>يحفظ البرنامج نسخة احتياطية كل يوم، ويمكنه رفع نسخة مشفّرة إلى Google Drive أو OneDrive أو إرسالها إليك على تيليغرام، فتسترجع كل شيء على حاسوب جديد. ويفحص البرنامج بياناته عند كل تشغيل، ويصلحها تلقائيًا من آخر نسخة سليمة إن لزم.</p></details>
+        <details class="reveal"><summary>هل يعمل على حاسوب قديم بنظام Windows 7؟</summary><p>نعم. توجد نسخة خاصة لـ Windows 7 و8 و8.1 (32 و64 بت)، تجد رابطها في قسم التحميل، وتصلها التحديثات تلقائيًا مثل النسخة العادية.</p></details>
+        <details class="reveal"><summary>هل يعمل مع الميزان الإلكتروني؟</summary><p>نعم. يقرأ البرنامج الباركود الذي يطبعه الميزان، بالوزن أو بالسعر، ويضيف المنتج إلى الفاتورة مباشرة. ويمكن إضافة شاشة ثانية يرى عليها الزبون ما يشتريه والمبلغ.</p></details>
+        <details class="reveal"><summary>هل يمكن لكل بائع أن يملك حسابًا خاصًا؟</summary><p>نعم. حساب للمسيّر بكل الصلاحيات، وحساب لكل بائع بصلاحيات محدّدة. ويمكنك أن تحدّد لكل بائع بدقة ما يُسمح له به: التخفيض، وتسجيل الخسائر، وكل قائمة على حدة. والعمليات الحساسة، كالسحب من الصندوق، تتطلب موافقة المسيّر.</p></details>
+        <details class="reveal"><summary>ما الفرق بين النسخ الثلاث؟</summary><p><b>Essentiel</b>: البيع والمخزون والمشتريات والديون وغلق الصندوق. <b>Pro</b>: تضيف البيع بالجملة، والمرتجعات والضمان وورشة الصيانة، والتقارير والأرباح، والنسخ السحابي، وتعدّد المستخدمين. <b>Facilité</b>: تضيف البيع بالتقسيط والشيكات واقتطاعات CCP والتذكير عبر واتساب. الأسعار: 19 000 دج و35 000 دج و55 000 دج، ترخيصًا دائمًا يُدفع مرة واحدة. ويمكنك الترقية في أي وقت بدفع الفرق فقط، مع الاحتفاظ بكل بياناتك.</p></details>
         <details class="reveal"><summary>ظهرت نافذة «Windows a protégé votre ordinateur»، فهل البرنامج آمن؟</summary><p>نعم. تظهر هذه النافذة مع البرامج الحديثة التي لم يتعرّف عليها Windows بعد. اختر «Informations complémentaires» ثم «Exécuter quand même»، ونحن جاهزون لمساعدتك عبر واتساب.</p></details>
         <details class="reveal"><summary>كيف تعمل التجربة المجانية؟</summary><p>حمّل البرنامج وثبّته، ثم استخدمه 15 يومًا بكل مميزاته دون أي رخصة. وعندما تقرّر الشراء، اضغط «اشترِ الآن عبر واتساب» داخل البرنامج، فتصلك رخصة التفعيل وتبقى كل بياناتك.</p></details>
       </div>
