@@ -2,6 +2,10 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
+<script>
+  // هاتف أو لوحة: البرنامج لا يُثبَّت عليهما، فنعرض خيارات مناسبة بدل تحميل ملف Windows
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !/Windows NT/i.test(navigator.userAgent)) document.documentElement.classList.add("is-phone");
+</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SmartCaisse | نظام الكاشير والتسيير التجاري للمحلات في الجزائر</title>
 <meta name="description" content="SmartCaisse نظام كاشير وتسيير تجاري جزائري: بيع سريع بالباركود، بيع بالجملة وبالتقسيط، متابعة الديون والمخزون، غلق صندوق بتقرير Z، ونسخ سحابي مشفّر، ومستشار ذكي للمحل، وميزان إلكتروني، وعروض ونقاط وفاء. يعمل على Windows 7 إلى 11. جرّبه مجانًا لمدة 15 يومًا.">
@@ -162,6 +166,16 @@
   .dl-steps b { display: block; font-size: 1.08rem; }
   .dl-steps span { color: var(--soft); font-size: .98rem; }
   .dl-req { color: var(--soft); font-size: .92rem; margin-top: 14px; }
+  .phone-only { display: none !important; }
+  html.is-phone .phone-only { display: inline-flex !important; }
+  html.is-phone .phone-card.phone-only { display: grid !important; }
+  html.is-phone .pc-only { display: none !important; }
+  html.is-phone .hero .cta-row .btn { flex: 1 1 100%; justify-content: center; }
+  html.is-phone .smartscreen, html.is-phone .ss-note { display: none; }
+  .phone-card { margin-top: 24px; gap: 10px; padding: 18px; border-radius: 18px; border: 1px solid rgba(245,183,49,.45); background: rgba(245,183,49,.08); }
+  .phone-card b { font-size: 1.08rem; }
+  .phone-card span { color: var(--soft); font-size: .95rem; }
+  .phone-card .btn { justify-content: center; }
   .help-form { margin-top: 22px; display: grid; gap: 12px; padding: 18px; border: 1px dashed rgba(16,185,129,.45); border-radius: 18px; background: rgba(16,185,129,.06); }
   .help-head { display: grid; gap: 2px; }
   .help-head b { font-size: 1.05rem; }
@@ -272,7 +286,9 @@
         <h1>محلّك تحت السيطرة<br>من <em>شاشة واحدة</em></h1>
         <p class="lead">يجمع SmartCaisse البيع والمخزون والديون والتقسيط وغلق الصندوق في نظام واحد سهل الاستعمال، يعمل على حاسوبك حتى دون إنترنت. اعرف في كل لحظة كم بعت، وكم لك عند زبائنك، وما الذي بقي على رفوفك.</p>
         <div class="cta-row">
-          <a class="btn btn-dl" href="#download">⬇ ابدأ تجربتك المجانية</a>
+          <a class="btn btn-dl pc-only" href="#download">⬇ ابدأ تجربتك المجانية</a>
+          <a class="btn btn-dl phone-only" data-send-link href="#">📩 أرسل رابط التحميل إلى حاسوبك</a>
+          <a class="btn btn-wa phone-only" href="#helpForm">💬 نثبّته لك مجانًا</a>
           <a class="btn btn-ghost" href="#video">▶ شاهد العرض في 45 ثانية</a>
         </div>
         <div class="trust"><span>15 يومًا بكل المميزات</span><span>دون بطاقة دفع</span><span>تثبيت وتدريب ودعم</span></div>
@@ -420,8 +436,13 @@
             <li><div><b>استخدمه بحرية 15 يومًا</b><span>اختر «متابعة فترة التجربة»، وابدأ البيع وإدخال منتجاتك فورًا.</span></div></li>
             <li><div><b>فعّله بنقرة واحدة</b><span>اضغط «اشترِ الآن عبر واتساب» داخل البرنامج، وتصلك رخصة التفعيل. كل ما أدخلته يبقى كما هو.</span></div></li>
           </ol>
-          <div class="cta-row" style="margin-top:24px">
+          <div class="cta-row pc-only" style="margin-top:24px">
             <a class="btn btn-dl" href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Setup.exe" rel="nofollow">⬇ تحميل SmartCaisse لـ Windows</a>
+          </div>
+          <div class="phone-card phone-only">
+            <b>💻 البرنامج يُثبَّت على حاسوب Windows</b>
+            <span>أنت تتصفح الآن من الهاتف. أرسل الرابط إلى نفسك على واتساب وافتحه من الحاسوب، أو اترك اسمك في الأسفل ونثبّته لك مجانًا.</span>
+            <a class="btn btn-dl" data-send-link href="#">📩 أرسل الرابط إلى حاسوبك</a>
           </div>
           <form class="help-form" id="helpForm" novalidate>
             <div class="help-head"><b>تريد أن نساعدك في التثبيت مجانًا؟</b><span>اكتب اسمك وولايتك، ونكمل معك على واتساب.</span></div>
@@ -434,7 +455,7 @@
             <small class="help-note">يصلنا رقمك من واتساب فقط، ونستعمله للتواصل معك بخصوص البرنامج. التحميل متاح دون هذه الخطوة.</small>
           </form>
           <div class="dl-req">متوافق مع Windows 10 و Windows 11 (64 بت) · يعمل دون اتصال بالإنترنت</div>
-          <div class="dl-req">حاسوبك بـ Windows 7 أو 8 أو 8.1؟ <a href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Win7_Setup.exe" rel="nofollow" style="color:var(--gold);font-weight:700">⬇ حمّل نسخة Windows 7</a> (32 و64 بت)</div>
+          <div class="dl-req pc-only">حاسوبك بـ Windows 7 أو 8 أو 8.1؟ <a href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Win7_Setup.exe" rel="nofollow" style="color:var(--gold);font-weight:700">⬇ حمّل نسخة Windows 7</a> (32 و64 بت)</div>
         </div>
         <div>
           <div class="smartscreen" aria-hidden="true">
@@ -527,6 +548,10 @@
   const WA = "213554761491";
   const msg = encodeURIComponent("السلام عليكم، أودّ الاستفسار عن برنامج SmartCaisse.");
   document.querySelectorAll(".wa-link").forEach(a => { a.href = `https://wa.me/${WA}?text=${a.dataset.msg ? encodeURIComponent(a.dataset.msg) : msg}`; a.target = "_blank"; a.rel = "noopener"; });
+
+  // زر الهاتف: يفتح واتساب ليرسل الزائر رابط التحميل إلى نفسه أو إلى أي محادثة، فيفتحه على الحاسوب
+  const sendText = "رابط تحميل برنامج SmartCaisse للحاسوب (Windows)، افتحه من الحاسوب:\nhttps://smartcaisse-dz.github.io/#download";
+  document.querySelectorAll("[data-send-link]").forEach(a => { a.href = `https://wa.me/?text=${encodeURIComponent(sendText)}`; a.target = "_blank"; a.rel = "noopener"; });
 
   // نموذج المساعدة في التثبيت: يفتح واتساب برسالة فيها الاسم والولاية (لا يُحفظ شيء في الموقع)
   const helpForm = document.getElementById("helpForm");
