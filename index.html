@@ -258,6 +258,14 @@
     .cta-row .btn { flex: 1; justify-content: center; }
   }
 </style>
+<script>
+  // Meta Pixel : يعمل فقط بعد وضع معرّف البيكسل هنا، ويبقى الموقع بلا تتبّع إن كان فارغًا
+  const PIXEL_ID = "";
+  if (PIXEL_ID) {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", PIXEL_ID); fbq("track", "PageView");
+  }
+</script>
 </head>
 <body>
 
@@ -437,12 +445,16 @@
             <li><div><b>فعّله بنقرة واحدة</b><span>اضغط «اشترِ الآن عبر واتساب» داخل البرنامج، وتصلك رخصة التفعيل. كل ما أدخلته يبقى كما هو.</span></div></li>
           </ol>
           <div class="cta-row pc-only" style="margin-top:24px">
-            <a class="btn btn-dl" href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Setup.exe" rel="nofollow">⬇ تحميل SmartCaisse لـ Windows</a>
+            <a class="btn btn-dl" href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Setup.exe" rel="nofollow" data-dl>⬇ تحميل SmartCaisse لـ Windows</a>
           </div>
           <div class="phone-card phone-only">
             <b>💻 البرنامج يُثبَّت على حاسوب Windows</b>
             <span>أنت تتصفح الآن من الهاتف. أرسل الرابط إلى نفسك على واتساب وافتحه من الحاسوب، أو اترك اسمك في الأسفل ونثبّته لك مجانًا.</span>
             <a class="btn btn-dl" data-send-link href="#">📩 أرسل الرابط إلى حاسوبك</a>
+          </div>
+          <div class="after-dl" id="afterDl" hidden style="margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--gold);display:grid;gap:4px">
+            <b>✅ بدأ تحميل البرنامج</b>
+            <span>إن واجهتك صعوبة في التثبيت، اترك اسمك وولايتك في الأسفل ونساعدك مجانًا على واتساب.</span>
           </div>
           <form class="help-form" id="helpForm" novalidate>
             <div class="help-head"><b>تريد أن نساعدك في التثبيت مجانًا؟</b><span>اكتب اسمك وولايتك، ونكمل معك على واتساب.</span></div>
@@ -455,7 +467,7 @@
             <small class="help-note">يصلنا رقمك من واتساب فقط، ونستعمله للتواصل معك بخصوص البرنامج. التحميل متاح دون هذه الخطوة.</small>
           </form>
           <div class="dl-req">متوافق مع Windows 10 و Windows 11 (64 بت) · يعمل دون اتصال بالإنترنت</div>
-          <div class="dl-req pc-only">حاسوبك بـ Windows 7 أو 8 أو 8.1؟ <a href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Win7_Setup.exe" rel="nofollow" style="color:var(--gold);font-weight:700">⬇ حمّل نسخة Windows 7</a> (32 و64 بت)</div>
+          <div class="dl-req pc-only">حاسوبك بـ Windows 7 أو 8 أو 8.1؟ <a href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Win7_Setup.exe" rel="nofollow" data-dl style="color:var(--gold);font-weight:700">⬇ حمّل نسخة Windows 7</a> (32 و64 بت)</div>
         </div>
         <div>
           <div class="smartscreen" aria-hidden="true">
@@ -564,6 +576,12 @@
     const text = `السلام عليكم، أنا ${name}${wilaya ? " من ولاية " + wilaya : ""}. أريد مساعدة في تثبيت SmartCaisse.`;
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
   });
+  // بعد الضغط على التحميل: رسالة قصيرة + حدث للبيكسل (إن وُضع المعرّف)
+  document.querySelectorAll("[data-dl]").forEach(a => a.addEventListener("click", () => {
+    const box = document.getElementById("afterDl"); if (box) box.hidden = false;
+    if (window.fbq) fbq("trackCustom", "DownloadClick");
+  }));
+  if (helpForm) helpForm.addEventListener("submit", () => { if (window.fbq) fbq("track", "Lead"); });
   document.getElementById("year").textContent = new Date().getFullYear();
 
   // dessin des leçons
