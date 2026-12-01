@@ -162,6 +162,17 @@
   .dl-steps b { display: block; font-size: 1.08rem; }
   .dl-steps span { color: var(--soft); font-size: .98rem; }
   .dl-req { color: var(--soft); font-size: .92rem; margin-top: 14px; }
+  .help-form { margin-top: 22px; display: grid; gap: 12px; padding: 18px; border: 1px dashed rgba(16,185,129,.45); border-radius: 18px; background: rgba(16,185,129,.06); }
+  .help-head { display: grid; gap: 2px; }
+  .help-head b { font-size: 1.05rem; }
+  .help-head span, .help-note { color: var(--soft); font-size: .9rem; }
+  .help-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .help-fields label { display: grid; gap: 4px; font-size: .85rem; color: var(--soft); font-weight: 600; min-width: 0; }
+  .help-fields input { font: inherit; font-size: 1rem; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; width: 100%; }
+  .help-fields input:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
+  .help-form .btn { justify-content: center; border: 0; cursor: pointer; font-family: inherit; }
+  .help-err { color: #FCA5A5; font-size: .9rem; margin: 0; }
+  @media (max-width: 560px) { .help-fields { grid-template-columns: 1fr; } }
   .smartscreen { background: #0B5CAD; color: #fff; border-radius: 10px; padding: 22px 24px 18px; font-family: "Segoe UI", Arial, sans-serif; direction: ltr; text-align: left; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
   .smartscreen h4 { font-size: 1.35rem; font-weight: 600; margin-bottom: 10px; }
   .smartscreen p { font-size: .9rem; opacity: .92; line-height: 1.5; }
@@ -411,8 +422,17 @@
           </ol>
           <div class="cta-row" style="margin-top:24px">
             <a class="btn btn-dl" href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Setup.exe" rel="nofollow">⬇ تحميل SmartCaisse لـ Windows</a>
-            <a class="btn btn-ghost wa-link" href="#">💬 نرافقك في التثبيت</a>
           </div>
+          <form class="help-form" id="helpForm" novalidate>
+            <div class="help-head"><b>تريد أن نساعدك في التثبيت مجانًا؟</b><span>اكتب اسمك وولايتك، ونكمل معك على واتساب.</span></div>
+            <div class="help-fields">
+              <label for="helpName">الاسم<input id="helpName" name="helpName" type="text" maxlength="60" autocomplete="name" required></label>
+              <label for="helpWilaya">الولاية<input id="helpWilaya" name="helpWilaya" type="text" maxlength="40" autocomplete="address-level1"></label>
+            </div>
+            <button class="btn btn-wa" type="submit">💬 أرسل عبر واتساب</button>
+            <p class="help-err" id="helpErr" hidden>اكتب اسمك أولًا.</p>
+            <small class="help-note">يصلنا رقمك من واتساب فقط، ونستعمله للتواصل معك بخصوص البرنامج. التحميل متاح دون هذه الخطوة.</small>
+          </form>
           <div class="dl-req">متوافق مع Windows 10 و Windows 11 (64 بت) · يعمل دون اتصال بالإنترنت</div>
           <div class="dl-req">حاسوبك بـ Windows 7 أو 8 أو 8.1؟ <a href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Win7_Setup.exe" rel="nofollow" style="color:var(--gold);font-weight:700">⬇ حمّل نسخة Windows 7</a> (32 و64 بت)</div>
         </div>
@@ -507,6 +527,18 @@
   const WA = "213554761491";
   const msg = encodeURIComponent("السلام عليكم، أودّ الاستفسار عن برنامج SmartCaisse.");
   document.querySelectorAll(".wa-link").forEach(a => { a.href = `https://wa.me/${WA}?text=${a.dataset.msg ? encodeURIComponent(a.dataset.msg) : msg}`; a.target = "_blank"; a.rel = "noopener"; });
+
+  // نموذج المساعدة في التثبيت: يفتح واتساب برسالة فيها الاسم والولاية (لا يُحفظ شيء في الموقع)
+  const helpForm = document.getElementById("helpForm");
+  if (helpForm) helpForm.addEventListener("submit", e => {
+    e.preventDefault();
+    const name = document.getElementById("helpName").value.trim();
+    const wilaya = document.getElementById("helpWilaya").value.trim();
+    document.getElementById("helpErr").hidden = !!name;
+    if (!name) { document.getElementById("helpName").focus(); return; }
+    const text = `السلام عليكم، أنا ${name}${wilaya ? " من ولاية " + wilaya : ""}. أريد مساعدة في تثبيت SmartCaisse.`;
+    window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+  });
   document.getElementById("year").textContent = new Date().getFullYear();
 
   // dessin des leçons
