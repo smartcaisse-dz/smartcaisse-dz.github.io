@@ -114,6 +114,15 @@
   .mini p { color: var(--soft); font-size: .93rem; }
   .news { background: linear-gradient(180deg, transparent, rgba(16,185,129,.06) 30%, rgba(16,185,129,.06) 70%, transparent); }
   .news .mini { border-color: rgba(16,185,129,.28); }
+  .appshots { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin: 6px 0 34px; }
+  .appshot { width: 230px; text-align: center; }
+  .appshot .screen { border: 9px solid #0B1A38; border-radius: 34px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08); }
+  .appshot img { display: block; width: 100%; height: auto; }
+  .appshot figcaption { margin-top: 12px; font-weight: 800; }
+  .appshot figcaption small { display: block; color: var(--soft); font-weight: 600; font-size: .88rem; }
+  .new-pill { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 14px; color: #D1FAE5; background: rgba(16,185,129,.14); border: 1px solid rgba(16,185,129,.45); padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: .95rem; text-decoration: none; }
+  .whytrust .mini { border-color: rgba(245,183,49,.28); }
+  @media (max-width: 760px) { .appshot { width: 46%; } .appshots { gap: 14px; } }
   .new-badge { display: inline-block; vertical-align: middle; background: var(--green); color: #fff; font-size: .8rem; font-weight: 800; padding: 2px 12px; border-radius: 999px; margin-right: 8px; }
 
   /* avant / après */
@@ -300,6 +309,7 @@
           <a class="btn btn-wa phone-only" href="#helpForm">💬 نثبّته لك مجانًا</a>
           <a class="btn btn-ghost" href="#video">▶ شاهد العرض في 45 ثانية</a>
         </div>
+        <a class="new-pill" href="#mobile">📱 جديد: بِع وتابع محلك من هاتفك ←</a>
         <div class="trust"><span>15 يومًا بكل المميزات</span><span>دون بطاقة دفع</span><span>تثبيت وتدريب ودعم</span></div>
       </div>
       <div style="position:relative">
@@ -394,7 +404,12 @@
   <!-- nouveautés -->
   <section id="mobile" class="news">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">جديد الإصدار 2.9 · نسخة Pro وFacilité</span><h2>📱 محلّك في جيبك</h2><p>بِع من هاتفك وتابع محلك وأنت في أي ركن منه، على Wi-Fi المحل ودون تثبيت أي تطبيق. وتيليغرام يوصلك أرقامك حتى وأنت بعيد.</p></div>
+      <div class="sec-head reveal"><span class="kicker">جديد الإصدار 2.9 · نسخة <bdi dir="ltr">Pro · Facilité</bdi></span><h2>📱 محلّك في جيبك</h2><p>بِع من هاتفك وتابع محلك وأنت في أي ركن منه، على Wi-Fi المحل ودون تثبيت أي تطبيق. وتيليغرام يوصلك أرقامك حتى وأنت بعيد.</p></div>
+      <div class="appshots reveal">
+        <figure class="appshot"><div class="screen"><img src="img/mobile_sell.jpg" alt="شاشة البيع على الهاتف" loading="lazy"></div><figcaption>البيع بالكاميرا<small>صوّر الباركود وأضف للسلة</small></figcaption></figure>
+        <figure class="appshot"><div class="screen"><img src="img/mobile_pay.jpg" alt="الدفع بالدين والتخفيض على الهاتف" loading="lazy"></div><figcaption>الدين والتخفيض<small>زبون مسجّل ودفع جزئي</small></figcaption></figure>
+        <figure class="appshot"><div class="screen"><img src="img/mobile_dash.jpg" alt="لوحة صاحب المحل على الهاتف" loading="lazy"></div><figcaption>لوحة صاحب المحل<small>مبيعات اليوم والربح والصندوق</small></figcaption></figure>
+      </div>
       <div class="grid-mini">
         <div class="mini reveal"><div class="ic">📷</div><h4>البيع بكاميرا الهاتف</h4><p>صوّر الباركود أو ابحث بالاسم، وبِع نقدًا أو بالدين لزبون مسجّل، مع التخفيض والطابع. الأسعار تأتي دائمًا من الحاسوب.</p></div>
         <div class="mini reveal"><div class="ic">📊</div><h4>لوحة صاحب المحل</h4><p>مبيعات اليوم مقارنة بالأمس، والربح، والنقد في الصندوق الآن، والأكثر مبيعًا، والسلع التي قاربت على النفاد.</p></div>
@@ -494,6 +509,23 @@
           </div>
           <div class="ss-note">اختر <b>Informations complémentaires</b> ثم <b>Exécuter quand même</b></div>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- confiance -->
+  <section id="trust" class="whytrust">
+    <div class="wrap">
+      <div class="sec-head reveal"><span class="kicker">بياناتك في أمان</span><h2>لماذا تثق بـ SmartCaisse؟</h2><p>برنامج جزائري مبني ليحمي مالك وبياناتك، ويبقى يعمل مهما حدث.</p></div>
+      <div class="grid-mini">
+        <div class="mini reveal"><div class="ic">🇩🇿</div><h4>صُنع في الجزائر</h4><p>مبني لمحلاتنا: الطابع الجبائي، والتقسيط بـ CCP، والدينار، ودعم بالعربية عبر واتساب.</p></div>
+        <div class="mini reveal"><div class="ic">📴</div><h4>يعمل دون إنترنت</h4><p>بياناتك على حاسوبك أنت، والبيع لا يتوقف إذا انقطع الإنترنت.</p></div>
+        <div class="mini reveal"><div class="ic">🧾</div><h4>سجلّ لا يُزوَّر</h4><p>كل عملية حساسة موقّعة ومتسلسلة: لا حذف ولا تعديل خفي من أي بائع.</p></div>
+        <div class="mini reveal"><div class="ic">☁️</div><h4>نسخة مشفّرة كل يوم</h4><p>نسخة احتياطية مشفّرة على السحابة أو تيليغرام، ونقطة استرجاع قبل كل تحديث.</p></div>
+        <div class="mini reveal"><div class="ic">🔄</div><h4>تحديثات تلقائية موقّعة</h4><p>تصلك الميزات الجديدة تلقائيًا، والبرنامج يرفض أي ملف غير موقّع منا.</p></div>
+        <div class="mini reveal"><div class="ic">✅</div><h4>مُختبر قبل كل إصدار</h4><p>أكثر من 90 اختبارًا آليًا تمر على البيع والصندوق والديون قبل أن يصلك أي تحديث.</p></div>
+        <div class="mini reveal"><div class="ic">🔐</div><h4>صلاحيات لكل بائع</h4><p>حدّد ما يراه ويفعله كل بائع: التخفيض، والخسارة، والتقارير.</p></div>
+        <div class="mini reveal"><div class="ic">🎓</div><h4>تثبيت وتدريب مجاني</h4><p>نثبّته لك وندرّبك، والدعم والتحديثات مجانية في السنة الأولى.</p></div>
       </div>
     </div>
   </section>
