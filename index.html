@@ -6,265 +6,361 @@
   // هاتف أو لوحة: البرنامج لا يُثبَّت عليهما، فنعرض خيارات مناسبة بدل تحميل ملف Windows
   if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) && !/Windows NT/i.test(navigator.userAgent)) document.documentElement.classList.add("is-phone");
 </script>
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SmartCaisse | نظام الكاشير والتسيير التجاري للمحلات في الجزائر</title>
-<meta name="description" content="SmartCaisse نظام كاشير وتسيير تجاري جزائري: بيع سريع بالباركود، بيع بالجملة وبالتقسيط، متابعة الديون والمخزون، غلق صندوق بتقرير Z، ونسخ سحابي مشفّر، ومستشار ذكي للمحل، وميزان إلكتروني، وعروض ونقاط وفاء. يعمل على Windows 7 إلى 11. جرّبه مجانًا لمدة 15 يومًا.">
+<meta name="description" content="SmartCaisse نظام كاشير وتسيير تجاري جزائري: بيع سريع بالباركود، بيع بالجملة وبالتقسيط، متابعة الديون والمخزون، غلق صندوق بتقرير Z، ونسخ سحابي مشفّر، ومستشار ذكي للمحل، وتطبيق للهاتف. يعمل على Windows 7 إلى 11. جرّبه مجانًا لمدة 15 يومًا.">
 <meta property="og:title" content="SmartCaisse | محلّك تحت السيطرة من شاشة واحدة">
 <meta property="og:description" content="البيع والمخزون والديون والتقسيط وغلق الصندوق في نظام واحد. جرّبه مجانًا لمدة 15 يومًا.">
 <meta property="og:image" content="img/og.jpg">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#081228">
+<meta name="theme-color" content="#060E20">
 <link rel="icon" type="image/png" href="img/favicon_64.png">
 <link rel="apple-touch-icon" href="img/logo_180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
   :root {
-    --navy: #081228; --navy2: #0F1E3C; --navy3: #142B55;
-    --gold: #F5B731; --green: #10B981; --red: #EF4444;
-    --text: #E8EEF7; --soft: #A9B6CA; --line: rgba(255,255,255,.10);
-    --card: rgba(255,255,255,.05);
-    --radius: 22px;
+    --bg: #060E20; --bg2: #0A1630; --bg3: #0F1F40;
+    --gold: #F5B731; --gold2: #FFD472; --green: #10B981; --red: #F0605D;
+    --text: #EEF2F9; --soft: #9FB0C8; --mute: #6F83A3;
+    --line: rgba(255,255,255,.08); --line2: rgba(255,255,255,.14);
+    --card: rgba(255,255,255,.035); --card2: rgba(255,255,255,.06);
+    --r: 20px; --r-lg: 28px;
+    --shadow: 0 30px 80px -20px rgba(0,0,0,.65);
+    --ease: cubic-bezier(.2,.7,.2,1);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  html { scroll-behavior: smooth; }
-  body { font-family: "Cairo", "Segoe UI", Tahoma, sans-serif; background: var(--navy); color: var(--text); line-height: 1.7; overflow-x: hidden; }
-  html { overflow-x: hidden; }
-  img { max-width: 100%; height: auto; display: block; }
-  .hero-grid > *, .feature > *, .vs > *, .offers > * { min-width: 0; }
+  html { scroll-behavior: smooth; scroll-padding-top: 84px; -webkit-text-size-adjust: 100%; }
+  body { font-family: "Cairo", system-ui, sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; font-size: 17px; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+  img, video { max-width: 100%; display: block; }
   a { color: inherit; text-decoration: none; }
-  .wrap { width: min(1180px, 100% - 32px); margin-inline: auto; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
   .ltr { direction: ltr; unicode-bidi: isolate; display: inline-block; }
+  .wrap { width: min(1200px, 100% - 40px); margin-inline: auto; }
+  section { padding: 110px 0; position: relative; }
+  .grain::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .5;
+    background: radial-gradient(900px 500px at 85% 0%, rgba(245,183,49,.08), transparent 60%), radial-gradient(700px 420px at 0% 55%, rgba(59,130,246,.06), transparent 65%); }
 
-  /* boutons */
-  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 26px; border-radius: 999px; font-weight: 800; font-size: 1.05rem; transition: transform .2s, box-shadow .2s; white-space: nowrap; }
+  /* ---------- en-tête ---------- */
+  header { position: sticky; top: 0; z-index: 50; background: rgba(6,14,32,.72); backdrop-filter: saturate(160%) blur(16px); -webkit-backdrop-filter: saturate(160%) blur(16px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 28px; height: 70px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; letter-spacing: .2px; }
+  .brand img { width: 36px; height: 36px; border-radius: 10px; }
+  .brand b { color: var(--gold); }
+  nav { display: flex; gap: 4px; margin-inline-start: auto; }
+  nav a { padding: 8px 12px; border-radius: 10px; color: var(--soft); font-weight: 600; font-size: .93rem; transition: color .2s, background .2s; }
+  nav a:hover { color: var(--text); background: var(--card2); }
+
+  /* ---------- boutons ---------- */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 26px; border-radius: 14px; font-weight: 800; font-size: 1rem; white-space: nowrap; transition: transform .25s var(--ease), box-shadow .25s, background .25s; }
   .btn:hover { transform: translateY(-2px); }
-  .btn-wa { background: var(--green); color: #fff; box-shadow: 0 10px 30px rgba(16,185,129,.35); }
-  .btn-ghost { border: 2px solid var(--gold); color: var(--gold); }
-  .btn svg { width: 22px; height: 22px; flex: none; }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+  .btn-gold { background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #1A1200; box-shadow: 0 10px 30px -8px rgba(245,183,49,.55), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-gold:hover { box-shadow: 0 16px 40px -8px rgba(245,183,49,.7), inset 0 1px 0 rgba(255,255,255,.5); }
+  .btn-wa { background: #16A34A; color: #fff; box-shadow: 0 10px 30px -10px rgba(22,163,74,.6); }
+  .btn-ghost { background: var(--card2); border: 1px solid var(--line2); color: var(--text); }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .btn-sm { padding: 10px 18px; font-size: .92rem; border-radius: 12px; }
+  .btn-block { width: 100%; }
 
-  /* entête */
-  header { position: sticky; top: 0; z-index: 50; background: rgba(8,18,40,.82); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
-  header .wrap { display: flex; align-items: center; justify-content: space-between; height: 70px; gap: 16px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 900; font-size: 1.35rem; direction: ltr; }
-  .logo { width: 44px; height: 44px; display: block; }
-  .brand b { color: var(--green); }
-  nav { display: flex; gap: 26px; font-weight: 600; color: var(--soft); }
-  nav a:hover { color: #fff; }
-  header .btn { padding: 10px 20px; font-size: .95rem; }
-
-  /* héros */
-  .hero { position: relative; padding: 70px 0 40px; overflow: hidden; }
-  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 120%; background: radial-gradient(ellipse at 50% 30%, var(--navy3), transparent 65%); z-index: -1; }
-  .hero-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 40px; align-items: center; }
-  .tag { display: inline-block; background: rgba(245,183,49,.12); color: var(--gold); border: 1px solid rgba(245,183,49,.4); padding: 6px 16px; border-radius: 999px; font-weight: 700; font-size: .95rem; margin-bottom: 18px; }
-  h1 { font-size: clamp(2.1rem, 4.6vw, 3.6rem); line-height: 1.25; font-weight: 900; }
-  h1 em { font-style: normal; color: var(--gold); }
-  .lead { color: var(--soft); font-size: 1.2rem; margin: 18px 0 30px; max-width: 34em; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 14px; }
-  .trust { display: flex; flex-wrap: wrap; gap: 22px; margin-top: 30px; color: var(--soft); font-weight: 600; font-size: .95rem; }
-  .trust span::before { content: "✓"; color: var(--green); font-weight: 900; margin-left: 6px; }
-  .device { position: relative; border-radius: 18px; background: #1E293B; padding: 40px 10px 10px; box-shadow: 0 40px 80px rgba(0,0,0,.5); transform: perspective(1400px) rotateY(10deg) rotateX(3deg); transition: transform .6s; }
-  .device:hover { transform: perspective(1400px) rotateY(2deg); }
-  .device::before { content: ""; position: absolute; top: 15px; right: 18px; width: 64px; height: 12px; background: radial-gradient(circle, #EF4444 5px, transparent 6px) 0 0/22px 12px repeat-x; }
-  .device img { border-radius: 10px; }
-  .float { position: absolute; background: var(--navy2); border: 2px solid var(--green); border-radius: 16px; padding: 10px 16px; box-shadow: 0 16px 40px rgba(0,0,0,.45); font-weight: 800; animation: bob 4s ease-in-out infinite; }
-  .float small { display: block; color: var(--soft); font-weight: 600; font-size: .8rem; }
-  .float.f1 { bottom: -20px; right: -14px; }
-  .float.f2 { top: 18%; left: -26px; border-color: var(--red); animation-delay: -2s; }
-  @keyframes bob { 50% { transform: translateY(-10px); } }
-
-  /* sections */
-  section { padding: 80px 0; }
-  .sec-head { text-align: center; max-width: 860px; margin: 0 auto 46px; }
-  .sec-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.5rem); font-weight: 900; line-height: 1.35; }
-  .sec-head p { color: var(--soft); font-size: 1.1rem; margin-top: 10px; }
-  .kicker { color: var(--gold); font-weight: 800; letter-spacing: .5px; display: block; margin-bottom: 6px; }
-
-  /* problèmes */
-  .pains { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .pain { background: rgba(239,68,68,.07); border: 1px solid rgba(239,68,68,.35); border-radius: var(--radius); padding: 26px 22px; }
-  .pain .ic { width: 52px; height: 52px; border-radius: 50%; background: rgba(239,68,68,.18); color: #FCA5A5; display: grid; place-items: center; font-size: 1.6rem; font-weight: 900; margin-bottom: 14px; }
-  .pain h3 { font-size: 1.2rem; font-weight: 800; }
-  .pain p { color: var(--soft); font-size: .98rem; }
-
-  /* vidéo */
-  .video-box { position: relative; border-radius: 26px; overflow: hidden; border: 1px solid var(--line); box-shadow: 0 30px 70px rgba(0,0,0,.5); background: #000; aspect-ratio: 16/9; max-width: 980px; margin: 0 auto; }
-  .video-box video { width: 100%; height: 100%; display: block; }
-
-  /* fonctions */
-  .feature { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; align-items: center; padding: 34px 0; }
-  .feature:nth-child(even) .shot { order: -1; }
-  .feature .num { display: inline-grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--gold); color: var(--navy); font-weight: 900; font-size: 1.2rem; margin-bottom: 12px; font-family: "Segoe UI", Arial; }
-  .feature h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 900; }
-  .feature p { color: var(--soft); font-size: 1.08rem; margin: 8px 0 14px; }
-  .feature ul { list-style: none; display: grid; gap: 8px; }
-  .feature li { padding-right: 32px; position: relative; font-weight: 600; }
-  .feature li::before { content: "✓"; position: absolute; right: 0; top: 1px; width: 22px; height: 22px; border-radius: 50%; background: var(--green); color: #fff; font-size: .8rem; display: grid; place-items: center; font-weight: 900; }
-  .shot { border-radius: 18px; background: #1E293B; padding: 34px 8px 8px; position: relative; box-shadow: 0 30px 60px rgba(0,0,0,.45); border: 1px solid var(--line); }
-  .shot::before { content: ""; position: absolute; top: 12px; right: 16px; width: 60px; height: 11px; background: radial-gradient(circle, #F5B731 4.5px, transparent 5.5px) 0 0/20px 11px repeat-x; }
-  .shot img { border-radius: 10px; width: 100%; aspect-ratio: 16/10; object-fit: cover; object-position: center; }
-
-  /* plus de fonctions */
-  .grid-mini { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
-  .mini { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
-  .mini .ic { font-size: 1.7rem; margin-bottom: 8px; }
-  .mini h4 { font-weight: 800; font-size: 1.08rem; }
-  .mini p { color: var(--soft); font-size: .93rem; }
-  .news { background: linear-gradient(180deg, transparent, rgba(16,185,129,.06) 30%, rgba(16,185,129,.06) 70%, transparent); }
-  .news .mini { border-color: rgba(16,185,129,.28); }
-  .appshots { display: flex; justify-content: center; gap: 26px; flex-wrap: wrap; margin: 6px 0 34px; }
-  .appshot { width: 230px; text-align: center; }
-  .appshot .screen { border: 9px solid #0B1A38; border-radius: 34px; overflow: hidden; background: #fff; box-shadow: 0 24px 50px rgba(0,0,0,.45), 0 0 0 1px rgba(255,255,255,.08); }
-  .appshot img { display: block; width: 100%; height: auto; }
-  .appshot figcaption { margin-top: 12px; font-weight: 800; }
-  .appshot figcaption small { display: block; color: var(--soft); font-weight: 600; font-size: .88rem; }
-  .new-pill { display: inline-flex; align-items: center; gap: 8px; margin: 16px 0 14px; color: #D1FAE5; background: rgba(16,185,129,.14); border: 1px solid rgba(16,185,129,.45); padding: 7px 16px; border-radius: 999px; font-weight: 800; font-size: .95rem; text-decoration: none; }
-  .whytrust .mini { border-color: rgba(245,183,49,.28); }
-  @media (max-width: 760px) { .appshot { width: 46%; } .appshots { gap: 14px; } }
-  .new-badge { display: inline-block; vertical-align: middle; background: var(--green); color: #fff; font-size: .8rem; font-weight: 800; padding: 2px 12px; border-radius: 999px; margin-right: 8px; }
-
-  /* avant / après */
-  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-  .col { border-radius: 26px; overflow: hidden; border: 2px solid; }
-  .col h3 { padding: 18px; text-align: center; font-size: 1.4rem; font-weight: 900; color: #fff; }
-  .col ul { list-style: none; padding: 20px 26px 26px; display: grid; gap: 14px; }
-  .col li { display: flex; gap: 12px; align-items: center; font-weight: 700; font-size: 1.08rem; }
-  .col li b { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: #fff; }
-  .col.bad { border-color: rgba(239,68,68,.6); background: rgba(239,68,68,.06); }
-  .col.bad h3, .col.bad li b { background: var(--red); }
-  .col.bad li { color: var(--soft); }
-  .col.good { border-color: rgba(16,185,129,.7); background: rgba(16,185,129,.08); }
-  .col.good h3, .col.good li b { background: var(--green); }
-
-  /* leçons */
-  .lessons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
-  .lesson { background: var(--card); border: 1px solid var(--line); border-radius: 18px; overflow: hidden; cursor: pointer; transition: transform .2s, border-color .2s; text-align: right; color: inherit; font: inherit; padding: 0; }
-  .lesson:hover { transform: translateY(-4px); border-color: var(--gold); }
-  .lesson .thumb { position: relative; aspect-ratio: 16/9; background: var(--navy3) center/cover; }
-  .lesson .thumb::after { content: "▶"; position: absolute; inset: 0; margin: auto; width: 56px; height: 56px; border-radius: 50%; background: rgba(245,183,49,.95); color: var(--navy); display: grid; place-items: center; font-size: 1.3rem; padding-left: 4px; }
-  .lesson .meta { padding: 14px 16px; }
-  .lesson .meta small { color: var(--gold); font-weight: 800; }
-  .lesson .meta h4 { font-weight: 800; }
-
-  /* offre */
-  .offers { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 900px; margin: 0 auto; }
-  .offer { border-radius: 26px; padding: 34px 30px; background: var(--card); border: 1px solid var(--line); display: flex; flex-direction: column; }
-  .offer.main { border: 2px solid var(--gold); background: linear-gradient(160deg, rgba(245,183,49,.10), rgba(255,255,255,.03)); position: relative; }
-  .offer.main::before { content: "الأكثر طلبًا"; position: absolute; top: -15px; right: 26px; background: var(--gold); color: var(--navy); font-weight: 900; padding: 3px 16px; border-radius: 999px; font-size: .9rem; }
-  .offer h3 { font-size: 1.5rem; font-weight: 900; }
-  .offers.three { grid-template-columns: repeat(3, 1fr); max-width: 1120px; align-items: stretch; }
-  .offer .who { color: var(--soft); font-size: .95rem; min-height: 2.8em; margin-top: 4px; }
-  .offer .per { color: var(--soft); font-size: .85rem; margin: -10px 0 16px; }
-  .offer li.no { color: rgba(169,182,202,.45); text-decoration: line-through; }
-  .offer li.no::before { content: "✗ "; color: rgba(239,68,68,.6); }
-  .offers.three .offer.main { transform: scale(1.04); box-shadow: 0 24px 60px rgba(0,0,0,.4); }
-  .perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 26px; margin-top: 34px; color: var(--soft); font-weight: 700; font-size: .98rem; }
-  .offer .price { font-size: 2rem; font-weight: 900; color: var(--gold); margin: 8px 0 16px; }
-  .offer ul { list-style: none; display: grid; gap: 10px; margin-bottom: 26px; flex: 1; }
-  .offer li::before { content: "✓ "; color: var(--green); font-weight: 900; }
-  .offer .btn { justify-content: center; }
-
-  /* téléchargement */
-  .btn-dl { background: var(--gold); color: var(--navy); box-shadow: 0 10px 30px rgba(245,183,49,.35); }
-  .dl-box { display: grid; grid-template-columns: 1fr 1.05fr; gap: 34px; align-items: center; background: var(--card); border: 1px solid var(--line); border-radius: 28px; padding: 34px; }
-  .dl-steps { list-style: none; counter-reset: s; display: grid; gap: 16px; }
-  .dl-steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; }
-  .dl-steps li::before { content: counter(s); width: 44px; height: 44px; border-radius: 50%; background: var(--navy3); border: 2px solid var(--gold); color: var(--gold); display: grid; place-items: center; font-weight: 900; font-family: "Segoe UI", Arial; }
-  .dl-steps b { display: block; font-size: 1.08rem; }
-  .dl-steps span { color: var(--soft); font-size: .98rem; }
-  .dl-req { color: var(--soft); font-size: .92rem; margin-top: 14px; }
   .phone-only { display: none !important; }
   html.is-phone .phone-only { display: inline-flex !important; }
   html.is-phone .phone-card.phone-only { display: grid !important; }
   html.is-phone .pc-only { display: none !important; }
-  html.is-phone .hero .cta-row .btn { flex: 1 1 100%; justify-content: center; }
-  html.is-phone .smartscreen, html.is-phone .ss-note { display: none; }
-  .phone-card { margin-top: 24px; gap: 10px; padding: 18px; border-radius: 18px; border: 1px solid rgba(245,183,49,.45); background: rgba(245,183,49,.08); }
-  .phone-card b { font-size: 1.08rem; }
+
+  /* ---------- titres ---------- */
+  .eyebrow { display: inline-flex; align-items: center; gap: 8px; padding: 6px 14px; border-radius: 999px; border: 1px solid rgba(245,183,49,.3); background: rgba(245,183,49,.08); color: var(--gold2); font-weight: 700; font-size: .85rem; }
+  .eyebrow::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 10px var(--gold); }
+  .sec-head { text-align: center; max-width: 760px; margin: 0 auto 56px; }
+  .sec-head h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); line-height: 1.25; font-weight: 900; margin: 16px 0 14px; letter-spacing: -.3px; }
+  .sec-head p { color: var(--soft); font-size: 1.1rem; }
+  .grad { background: linear-gradient(90deg, var(--gold2), var(--gold) 60%, #F59E0B); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+  /* ---------- héros ---------- */
+  .hero { padding: 80px 0 40px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: -20% -10% auto; height: 900px; pointer-events: none;
+    background: radial-gradient(600px 380px at 75% 30%, rgba(245,183,49,.16), transparent 70%), radial-gradient(700px 420px at 15% 20%, rgba(56,110,255,.14), transparent 70%); }
+  .hero::after { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .35;
+    background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 56px 56px;
+    -webkit-mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); mask-image: radial-gradient(ellipse 70% 60% at 50% 30%, #000 30%, transparent 75%); }
+  .hero .wrap { position: relative; z-index: 1; }
+  .hero-text { text-align: center; max-width: 880px; margin: 0 auto; }
+  .hero h1 { font-size: clamp(2.4rem, 5.6vw, 4.4rem); line-height: 1.15; font-weight: 900; letter-spacing: -.8px; margin: 22px 0 20px; }
+  .hero .lead { color: var(--soft); font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 720px; margin: 0 auto; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 34px; }
+  .checks { display: flex; flex-wrap: wrap; gap: 8px 22px; justify-content: center; margin-top: 22px; color: var(--soft); font-size: .93rem; font-weight: 600; }
+  .checks span::before { content: "✓"; color: var(--green); font-weight: 900; margin-inline-end: 6px; }
+  .new-pill { display: inline-flex; align-items: center; gap: 10px; padding: 6px 8px 6px 16px; border-radius: 999px; background: var(--card2); border: 1px solid var(--line2); font-size: .9rem; font-weight: 700; color: var(--text); transition: border-color .2s; }
+  .new-pill b { background: var(--gold); color: #1A1200; padding: 2px 10px; border-radius: 999px; font-size: .78rem; }
+  .new-pill:hover { border-color: rgba(245,183,49,.5); }
+
+  .stage { position: relative; margin: 70px auto 0; max-width: 1060px; perspective: 1800px; }
+  .laptop { position: relative; transform: rotateX(8deg); transform-origin: 50% 100%; transition: transform 1s var(--ease); }
+  .stage.in .laptop, .no-io .laptop { transform: rotateX(0); }
+  .laptop .lid { background: linear-gradient(180deg, #1B2742, #0E1830); border-radius: 22px 22px 6px 6px; padding: 14px 14px 18px; border: 1px solid var(--line2); box-shadow: var(--shadow), 0 0 0 1px rgba(0,0,0,.4) inset; }
+  .laptop .lid img { border-radius: 10px; width: 100%; height: auto; aspect-ratio: 1600/867; object-fit: cover; }
+  .laptop .base { height: 18px; margin: 0 -5%; background: linear-gradient(180deg, #2A3756, #121C33); border-radius: 0 0 18px 18px; position: relative; box-shadow: 0 30px 60px -10px rgba(0,0,0,.7); }
+  .laptop .base::before { content: ""; position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: 16%; height: 6px; background: rgba(0,0,0,.35); border-radius: 0 0 8px 8px; }
+  .glow { position: absolute; inset: 20% 10% -10%; background: radial-gradient(closest-side, rgba(245,183,49,.25), transparent); filter: blur(40px); z-index: -1; }
+
+  .mock-phone { width: 220px; border-radius: 34px; padding: 24px 9px 9px; background: linear-gradient(160deg, #2B3958, #0D1730); border: 1px solid var(--line2); box-shadow: var(--shadow); position: relative; }
+  .mock-phone::before { content: ""; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 56px; height: 9px; border-radius: 999px; background: #050A16; z-index: 2; }
+  .mock-phone img { border-radius: 26px; width: 100%; height: auto; aspect-ratio: 750/1520; object-fit: cover; object-position: top; background: #fff; }
+  .stage .mock-phone { position: absolute; left: -2%; bottom: -40px; width: 200px; z-index: 3; }
+
+  .chip { position: absolute; z-index: 4; display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-radius: 16px; background: rgba(10,22,48,.85); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--line2); box-shadow: 0 20px 40px -10px rgba(0,0,0,.6); font-weight: 800; animation: bob 6s ease-in-out infinite; }
+  .chip i { font-style: normal; width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center; font-size: 1.1rem; }
+  .chip small { display: block; color: var(--soft); font-weight: 600; font-size: .78rem; line-height: 1.3; }
+  .chip.c1 { top: 12%; right: -3%; } .chip.c1 i { background: rgba(16,185,129,.16); }
+  .chip.c2 { top: 50%; right: -5%; animation-delay: -3s; } .chip.c2 i { background: rgba(240,96,93,.16); }
+  @keyframes bob { 50% { transform: translateY(-10px); } }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 100px; border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--card); overflow: hidden; }
+  .stat { padding: 26px 20px; text-align: center; }
+  .stat + .stat { border-inline-start: 1px solid var(--line); }
+  .stat b { display: block; font-size: 2rem; font-weight: 900; line-height: 1.2; }
+  .stat span { color: var(--soft); font-size: .92rem; font-weight: 600; }
+
+  /* ---------- problèmes ---------- */
+  .pains { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .pain { padding: 28px 24px; border-radius: var(--r); background: linear-gradient(180deg, rgba(240,96,93,.06), transparent 70%), var(--card); border: 1px solid var(--line); }
+  .pain .ic { width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: rgba(240,96,93,.12); color: var(--red); font-weight: 900; font-size: 1.3rem; margin-bottom: 18px; }
+  .pain h3 { font-size: 1.15rem; font-weight: 800; margin-bottom: 6px; }
+  .pain p { color: var(--soft); font-size: .97rem; }
+  .bridge { text-align: center; margin-top: 40px; font-size: 1.2rem; font-weight: 800; }
+  .bridge span { color: var(--gold); }
+
+  /* ---------- vidéo ---------- */
+  .video-box { max-width: 980px; margin: 0 auto; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line2); box-shadow: var(--shadow); background: #000; }
+  .video-box video { width: 100%; aspect-ratio: 16/9; }
+
+  /* ---------- fonctions (onglets) ---------- */
+  .tabs { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; margin-bottom: 34px; }
+  .tab { padding: 10px 18px; border-radius: 999px; border: 1px solid var(--line2); background: var(--card); color: var(--soft); font-weight: 700; font-size: .95rem; transition: all .25s var(--ease); }
+  .tab:hover { color: var(--text); }
+  .tab[aria-selected="true"] { background: var(--gold); border-color: var(--gold); color: #1A1200; box-shadow: 0 8px 24px -8px rgba(245,183,49,.6); }
+  .panel { display: none; grid-template-columns: .85fr 1.15fr; gap: 50px; align-items: center; padding: 40px; border-radius: var(--r-lg); background: linear-gradient(135deg, rgba(255,255,255,.05), rgba(255,255,255,.015)); border: 1px solid var(--line); }
+  .panel.on { display: grid; animation: fade .5s var(--ease); }
+  @keyframes fade { from { opacity: 0; transform: translateY(12px); } }
+  .panel h3 { font-size: clamp(1.6rem, 2.6vw, 2.1rem); font-weight: 900; line-height: 1.3; margin-bottom: 10px; }
+  .panel .sub { color: var(--gold2); font-weight: 700; font-size: 1.08rem; margin-bottom: 22px; }
+  .panel ul { list-style: none; display: grid; gap: 14px; }
+  .panel li { display: flex; gap: 12px; color: var(--text); }
+  .panel li::before { content: ""; flex: none; width: 22px; height: 22px; margin-top: 4px; border-radius: 7px; background: rgba(16,185,129,.15) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2310B981' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5L20 7'/%3E%3C/svg%3E") center/14px no-repeat; }
+  .shot { border-radius: 16px; overflow: hidden; border: 1px solid var(--line2); box-shadow: var(--shadow); background: #0B1424; }
+  .shot .bar { height: 30px; display: flex; align-items: center; gap: 6px; padding: 0 12px; background: #131E36; border-bottom: 1px solid var(--line); direction: ltr; }
+  .shot .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3A4868; }
+  .shot .bar i:nth-child(1) { background: #F0605D; } .shot .bar i:nth-child(2) { background: #F5B731; } .shot .bar i:nth-child(3) { background: #10B981; }
+  .shot img { width: 100%; height: auto; }
+  .badge-new { display: inline-block; vertical-align: middle; font-size: .72rem; padding: 3px 10px; border-radius: 999px; background: var(--green); color: #fff; font-weight: 800; margin-inline-start: 8px; }
+
+  /* ---------- mobile ---------- */
+  .mobile-sec { background: linear-gradient(180deg, transparent, rgba(245,183,49,.04) 40%, transparent); }
+  .phones { display: flex; justify-content: center; align-items: flex-end; gap: 34px; margin-bottom: 60px; }
+  .phones figure { text-align: center; }
+  .phones figure:nth-child(2) .mock-phone { width: 250px; }
+  .phones figcaption { margin-top: 18px; font-weight: 800; }
+  .phones figcaption small { display: block; color: var(--soft); font-weight: 600; font-size: .88rem; }
+
+  /* ---------- grille « tout inclus » ---------- */
+  .bento { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .tile { padding: 24px 22px; border-radius: var(--r); background: var(--card); border: 1px solid var(--line); transition: border-color .3s, transform .3s var(--ease), background .3s; }
+  .tile:hover { border-color: rgba(245,183,49,.35); transform: translateY(-3px); background: var(--card2); }
+  .tile .ic { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; font-size: 1.3rem; background: linear-gradient(135deg, rgba(245,183,49,.18), rgba(245,183,49,.05)); border: 1px solid rgba(245,183,49,.2); margin-bottom: 16px; }
+  .tile h4 { font-size: 1.04rem; font-weight: 800; margin-bottom: 4px; line-height: 1.45; }
+  .tile p { color: var(--soft); font-size: .92rem; line-height: 1.65; }
+  .tile.wide { grid-column: span 2; display: flex; gap: 18px; align-items: flex-start; background: linear-gradient(135deg, rgba(245,183,49,.08), rgba(255,255,255,.02)); }
+  .tile.wide .ic { flex: none; margin: 0; }
+
+  /* ---------- avant / après ---------- */
+  .vs { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 980px; margin: 0 auto; }
+  .col { padding: 34px; border-radius: var(--r-lg); border: 1px solid var(--line); }
+  .col h3 { font-size: 1.3rem; font-weight: 900; margin-bottom: 18px; }
+  .col ul { list-style: none; display: grid; gap: 12px; }
+  .col li { display: flex; gap: 12px; align-items: center; }
+  .col li b { width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; flex: none; font-size: .85rem; }
+  .col.bad { background: var(--card); } .col.bad li { color: var(--soft); } .col.bad li b { background: rgba(240,96,93,.14); color: var(--red); }
+  .col.good { background: linear-gradient(160deg, rgba(16,185,129,.12), rgba(16,185,129,.02)); border-color: rgba(16,185,129,.3); } .col.good li b { background: rgba(16,185,129,.18); color: var(--green); }
+
+  /* ---------- leçons ---------- */
+  .lessons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .lesson { text-align: start; border-radius: var(--r); overflow: hidden; background: var(--card); border: 1px solid var(--line); transition: transform .3s var(--ease), border-color .3s; }
+  .lesson:hover { transform: translateY(-4px); border-color: rgba(245,183,49,.4); }
+  .lesson .thumb { aspect-ratio: 16/10; background-size: cover; background-position: top center; position: relative; }
+  .lesson .thumb::after { content: "▶"; position: absolute; inset: 0; margin: auto; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: rgba(245,183,49,.95); color: #1A1200; font-size: 1.1rem; padding-inline-start: 3px; box-shadow: 0 10px 30px rgba(0,0,0,.5); transition: transform .3s var(--ease); }
+  .lesson:hover .thumb::after { transform: scale(1.12); }
+  .lesson .meta { padding: 14px 16px 16px; }
+  .lesson small { color: var(--gold2); font-weight: 700; font-size: .8rem; }
+  .lesson h4 { font-size: 1rem; font-weight: 800; }
+
+  /* ---------- téléchargement ---------- */
+  .dl { display: grid; grid-template-columns: 1.15fr .85fr; gap: 50px; padding: 50px; border-radius: 32px; background: radial-gradient(600px 300px at 100% 0%, rgba(245,183,49,.12), transparent 70%), linear-gradient(160deg, var(--bg3), var(--bg2)); border: 1px solid rgba(245,183,49,.22); box-shadow: var(--shadow); }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 26px; }
+  .pills span { padding: 5px 12px; border-radius: 999px; background: var(--card2); border: 1px solid var(--line); font-size: .85rem; font-weight: 700; color: var(--soft); }
+  .pills span:first-child { color: var(--gold2); border-color: rgba(245,183,49,.3); }
+  .steps { list-style: none; counter-reset: s; display: grid; gap: 18px; }
+  .steps li { counter-increment: s; display: flex; gap: 16px; }
+  .steps li::before { content: counter(s); flex: none; width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; background: var(--gold); color: #1A1200; font-weight: 900; }
+  .steps b { display: block; font-size: 1.05rem; }
+  .steps span { color: var(--soft); font-size: .95rem; }
+  .dl-cta { margin-top: 30px; }
+  .dl-cta .btn { padding: 18px 30px; font-size: 1.1rem; }
+  .dl-req { color: var(--mute); font-size: .88rem; margin-top: 14px; }
+  .dl-req a { color: var(--gold); font-weight: 700; }
+  .phone-card { gap: 10px; padding: 20px; border-radius: 16px; background: var(--card2); border: 1px solid var(--line2); margin-top: 24px; }
   .phone-card span { color: var(--soft); font-size: .95rem; }
-  .phone-card .btn { justify-content: center; }
-  .help-form { margin-top: 22px; display: grid; gap: 12px; padding: 18px; border: 1px dashed rgba(16,185,129,.45); border-radius: 18px; background: rgba(16,185,129,.06); }
-  .help-head { display: grid; gap: 2px; }
-  .help-head b { font-size: 1.05rem; }
-  .help-head span, .help-note { color: var(--soft); font-size: .9rem; }
-  .help-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-  .help-fields label { display: grid; gap: 4px; font-size: .85rem; color: var(--soft); font-weight: 600; min-width: 0; }
-  .help-fields input { font: inherit; font-size: 1rem; color: var(--text); background: rgba(255,255,255,.06); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; min-width: 0; width: 100%; }
-  .help-fields input:focus-visible { outline: 2px solid var(--green); outline-offset: 1px; }
-  .help-form .btn { justify-content: center; border: 0; cursor: pointer; font-family: inherit; }
-  .help-err { color: #FCA5A5; font-size: .9rem; margin: 0; }
-  @media (max-width: 560px) { .help-fields { grid-template-columns: 1fr; } }
-  .smartscreen { background: #0B5CAD; color: #fff; border-radius: 10px; padding: 22px 24px 18px; font-family: "Segoe UI", Arial, sans-serif; direction: ltr; text-align: left; box-shadow: 0 24px 50px rgba(0,0,0,.45); }
-  .smartscreen h4 { font-size: 1.35rem; font-weight: 600; margin-bottom: 10px; }
-  .smartscreen p { font-size: .9rem; opacity: .92; line-height: 1.5; }
-  .smartscreen .link { display: inline-block; margin-top: 10px; text-decoration: underline; font-weight: 600; outline: 3px solid var(--gold); outline-offset: 3px; border-radius: 2px; }
-  .smartscreen .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
-  .smartscreen .row span { border: 1px solid rgba(255,255,255,.7); padding: 6px 18px; font-size: .9rem; }
-  .smartscreen .row .go { background: #fff; color: #0B5CAD; font-weight: 700; outline: 3px solid var(--gold); outline-offset: 3px; }
-  .ss-note { font-size: .92rem; color: var(--soft); margin-top: 14px; text-align: center; }
-  .ss-note b { color: var(--gold); }
+  .after-dl { margin-top: 16px; padding: 14px 16px; border-radius: 14px; border: 1px solid var(--gold); background: rgba(245,183,49,.07); display: grid; gap: 4px; }
+  .after-dl[hidden] { display: none; }
+  .after-dl span { color: var(--soft); font-size: .93rem; }
+  .help-form { margin-top: 26px; padding: 22px; border-radius: 18px; background: rgba(0,0,0,.18); border: 1px solid var(--line); display: grid; gap: 14px; }
+  .help-head b { display: block; font-size: 1.05rem; }
+  .help-head span { color: var(--soft); font-size: .92rem; }
+  .help-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .help-fields label { display: grid; gap: 6px; font-size: .88rem; font-weight: 700; color: var(--soft); }
+  .help-fields input { font: inherit; color: var(--text); background: rgba(255,255,255,.05); border: 1px solid var(--line2); border-radius: 12px; padding: 11px 14px; outline: none; transition: border-color .2s, box-shadow .2s; }
+  .help-fields input:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(245,183,49,.15); }
+  .help-err { color: var(--red); font-size: .9rem; font-weight: 700; }
+  .help-note { color: var(--mute); font-size: .8rem; line-height: 1.6; }
+  .ss { direction: ltr; text-align: left; background: #0063B1; color: #fff; border-radius: 6px; padding: 26px 24px 20px; font-family: "Segoe UI", system-ui, sans-serif; box-shadow: var(--shadow); }
+  .ss h4 { font-size: 1.25rem; font-weight: 400; margin-bottom: 12px; }
+  .ss p { font-size: .85rem; opacity: .9; line-height: 1.5; }
+  .ss .link { display: inline-block; margin-top: 14px; text-decoration: underline; font-size: .85rem; outline: 2px dashed var(--gold); outline-offset: 4px; border-radius: 2px; }
+  .ss .row { display: flex; justify-content: flex-end; gap: 8px; margin-top: 30px; }
+  .ss .row span { padding: 6px 16px; border: 1px solid rgba(255,255,255,.6); font-size: .82rem; }
+  .ss .row .go { outline: 2px dashed var(--gold); outline-offset: 3px; }
+  .ss-note { text-align: center; color: var(--soft); font-size: .9rem; margin-top: 18px; }
+  .ss-note b { color: var(--text); }
+  .dl-side { position: sticky; top: 100px; align-self: start; }
+  .dl-side h3 { font-size: 1.1rem; font-weight: 800; margin-bottom: 14px; color: var(--soft); }
 
-  /* réseaux sociaux */
-  .social { display: flex; gap: 12px; justify-content: center; }
-  .social a { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,.07); border: 1px solid var(--line); color: #fff; transition: background .2s, transform .2s; }
-  .social a:hover { background: var(--green); transform: translateY(-2px); }
-  .social svg { width: 22px; height: 22px; }
-  .follow { margin-top: 30px; color: var(--soft); font-weight: 700; }
-  .follow .handle { direction: ltr; unicode-bidi: isolate; color: var(--gold); font-family: "Segoe UI", Arial; }
-  footer .social { margin-bottom: 12px; }
-  footer .social a { width: 38px; height: 38px; }
-  footer .social svg { width: 18px; height: 18px; }
+  /* ---------- tarifs ---------- */
+  .offers { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; align-items: stretch; }
+  .offer { display: flex; flex-direction: column; padding: 34px 30px; border-radius: var(--r-lg); background: var(--card); border: 1px solid var(--line); position: relative; }
+  .offer.main { background: linear-gradient(170deg, rgba(245,183,49,.12), rgba(245,183,49,.02) 50%), var(--bg2); border: 1px solid rgba(245,183,49,.45); box-shadow: 0 30px 70px -25px rgba(245,183,49,.35); }
+  .offer .ribbon { position: absolute; top: -13px; right: 30px; padding: 4px 14px; border-radius: 999px; background: var(--gold); color: #1A1200; font-weight: 800; font-size: .8rem; }
+  .offer h3 { font-size: 1.5rem; font-weight: 900; direction: ltr; text-align: right; }
+  .offer .who { color: var(--soft); font-size: .93rem; min-height: 48px; margin-top: 4px; }
+  .offer .price { font-size: 2.6rem; font-weight: 900; margin-top: 18px; line-height: 1.1; }
+  .offer .price small { font-size: 1.1rem; color: var(--soft); font-weight: 700; }
+  .offer .per { color: var(--mute); font-size: .88rem; margin-bottom: 22px; }
+  .offer ul { list-style: none; display: grid; gap: 10px; margin-bottom: 28px; flex: 1; align-content: start; }
+  .offer li { display: flex; gap: 10px; font-size: .95rem; }
+  .offer li::before { content: "✓"; color: var(--green); font-weight: 900; flex: none; }
+  .offer li.no { color: var(--mute); text-decoration: line-through; text-decoration-color: rgba(255,255,255,.2); }
+  .offer li.no::before { content: "–"; color: var(--mute); }
+  .perks { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 30px; }
+  .perks span { padding: 8px 16px; border-radius: 999px; background: var(--card); border: 1px solid var(--line); font-size: .9rem; font-weight: 600; color: var(--soft); }
 
-  /* FAQ */
-  .faq { max-width: 820px; margin: 0 auto; display: grid; gap: 12px; }
-  details { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; }
-  summary { cursor: pointer; font-weight: 800; font-size: 1.1rem; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
-  summary::after { content: "+"; color: var(--gold); font-size: 1.5rem; line-height: 1; }
-  details[open] summary::after { content: "−"; }
-  details p { color: var(--soft); margin-top: 10px; }
+  /* ---------- FAQ ---------- */
+  .faq { max-width: 860px; margin: 0 auto; display: grid; gap: 10px; }
+  .faq details { border-radius: 16px; background: var(--card); border: 1px solid var(--line); transition: border-color .3s, background .3s; }
+  .faq details[open] { border-color: rgba(245,183,49,.3); background: var(--card2); }
+  .faq summary { list-style: none; cursor: pointer; padding: 20px 24px; font-weight: 800; display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--card2); color: var(--gold); font-size: 1.3rem; transition: transform .3s var(--ease); }
+  .faq details[open] summary::after { transform: rotate(45deg); }
+  .faq p { padding: 0 24px 22px; color: var(--soft); }
 
-  /* appel final */
-  .final { text-align: center; background: radial-gradient(ellipse at 50% 0%, var(--navy3), var(--navy) 70%); border-top: 1px solid var(--line); }
-  .final h2 { font-size: clamp(1.9rem, 4vw, 3rem); font-weight: 900; }
-  .phone { font-family: "Segoe UI", Arial, sans-serif; font-size: clamp(2.2rem, 6vw, 3.6rem); font-weight: 800; color: var(--gold); direction: ltr; margin: 14px 0 26px; letter-spacing: 1px; display: block; }
-  footer { padding: 26px 0; text-align: center; color: var(--soft); font-size: .9rem; border-top: 1px solid var(--line); }
+  /* ---------- appel final ---------- */
+  .final { text-align: center; }
+  .final-box { padding: 80px 30px; border-radius: 36px; position: relative; overflow: hidden; background: radial-gradient(700px 360px at 50% 0%, rgba(245,183,49,.2), transparent 70%), linear-gradient(180deg, var(--bg3), var(--bg2)); border: 1px solid rgba(245,183,49,.25); }
+  .final h2 { font-size: clamp(2rem, 4.4vw, 3.3rem); font-weight: 900; line-height: 1.2; }
+  .final .lead { color: var(--soft); font-size: 1.15rem; max-width: 640px; margin: 16px auto 0; }
+  .final .phone { display: inline-block; direction: ltr; margin-top: 26px; font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 900; color: var(--gold); letter-spacing: 1px; }
+  .social { display: flex; gap: 10px; justify-content: center; }
+  .social a { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: var(--card2); border: 1px solid var(--line); color: var(--soft); transition: color .2s, border-color .2s; }
+  .social a:hover { color: var(--gold); border-color: rgba(245,183,49,.4); }
+  .social svg { width: 20px; height: 20px; }
+  .follow { margin-top: 30px; color: var(--soft); font-size: .93rem; }
+  .follow .handle { direction: ltr; display: inline-block; color: var(--text); font-weight: 700; }
 
-  /* bouton WhatsApp flottant */
-  .wa-float { position: fixed; bottom: 20px; left: 20px; z-index: 60; width: 62px; height: 62px; border-radius: 50%; background: #25D366; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(37,211,102,.5); animation: pulse 2.4s infinite; }
-  .wa-float svg { width: 34px; height: 34px; }
-  @keyframes pulse { 0% { box-shadow: 0 0 0 0 rgba(37,211,102,.55); } 70% { box-shadow: 0 0 0 18px rgba(37,211,102,0); } 100% { box-shadow: 0 0 0 0 rgba(37,211,102,0); } }
+  footer { padding: 40px 0 50px; border-top: 1px solid var(--line); color: var(--mute); font-size: .9rem; }
+  footer .wrap { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 
-  /* lecteur vidéo plein écran */
-  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.85); z-index: 100; display: none; place-items: center; padding: 16px; }
+  .wa-float { position: fixed; bottom: 22px; left: 22px; z-index: 60; width: 58px; height: 58px; border-radius: 50%; background: #16A34A; display: grid; place-items: center; box-shadow: 0 14px 34px -8px rgba(22,163,74,.7); transition: transform .25s var(--ease); }
+  .wa-float:hover { transform: scale(1.08); }
+  .wa-float svg { width: 30px; height: 30px; }
+  .mbar { display: none; }
+
+  .modal { position: fixed; inset: 0; z-index: 100; background: rgba(2,6,16,.9); backdrop-filter: blur(6px); display: none; place-items: center; padding: 20px; }
   .modal.open { display: grid; }
-  .modal video { width: min(1100px, 100%); max-height: 86vh; border-radius: 16px; background: #000; }
-  .modal button { position: absolute; top: 18px; left: 18px; width: 46px; height: 46px; border-radius: 50%; border: 0; background: #fff; font-size: 1.4rem; cursor: pointer; }
+  .modal video { width: min(1000px, 100%); border-radius: 16px; }
+  .modal button { position: absolute; top: 18px; left: 18px; width: 46px; height: 46px; border-radius: 50%; background: var(--card2); font-size: 1.2rem; }
 
-  /* apparition au défilement */
-  .reveal { opacity: 0; transform: translateY(30px); transition: opacity .7s, transform .7s; }
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .8s var(--ease), transform .8s var(--ease); }
   .reveal.in { opacity: 1; transform: none; }
-  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } .float, .wa-float { animation: none; } }
+  @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; transition: none; } .chip { animation: none; } .laptop { transform: none; } html { scroll-behavior: auto; } }
 
-  @media (max-width: 960px) {
+  /* ---------- tablette ---------- */
+  @media (max-width: 1020px) {
     nav { display: none; }
-    .hero-grid, .feature, .vs, .offers, .dl-box { grid-template-columns: 1fr; }
-    .offers.three { grid-template-columns: 1fr; }
-    .offers.three .offer.main { transform: none; }
-    .feature:nth-child(even) .shot { order: 0; }
-    .pains, .grid-mini, .lessons { grid-template-columns: 1fr 1fr; }
-    .device { transform: none; }
-    .float.f2 { left: 6px; }
-    .float.f1 { right: 6px; }
+    header .btn { margin-inline-start: auto; }
+    .pains, .bento, .lessons { grid-template-columns: repeat(2, 1fr); }
+    .panel { grid-template-columns: 1fr; gap: 30px; padding: 28px; }
+    .panel .shot { order: -1; }
+    .dl { grid-template-columns: 1fr; padding: 34px; }
+    .offers { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+    .stage .mock-phone { width: 150px; left: 0; }
+    .chip.c1 { right: 0; } .chip.c2 { right: -1%; }
   }
-  @media (max-width: 560px) {
-    section { padding: 56px 0; }
-    .pains, .grid-mini, .lessons { grid-template-columns: 1fr; }
+  /* ---------- téléphone ---------- */
+  @media (max-width: 640px) {
+    body { font-size: 16px; }
+    section { padding: 72px 0; }
+    .wrap { width: calc(100% - 32px); }
+    header .wrap { height: 62px; }
     header .btn span { display: none; }
-    .btn { padding: 13px 20px; white-space: normal; }
-    .float { font-size: .9rem; padding: 8px 12px; }
-    .cta-row .btn { flex: 1; justify-content: center; }
+    .hero { padding: 44px 0 20px; }
+    .hero h1 { letter-spacing: -.3px; }
+    .cta-row .btn { width: 100%; }
+    .stage { margin-top: 44px; }
+    .laptop .lid { padding: 7px 7px 9px; border-radius: 14px 14px 4px 4px; }
+    .laptop .base { height: 10px; }
+    .stage .mock-phone { width: 104px; bottom: -28px; border-radius: 20px; padding: 5px; }
+    .stage .mock-phone img { border-radius: 15px; }
+    .stage .mock-phone { padding-top: 14px; } .stage .mock-phone::before { width: 26px; height: 5px; top: 5px; }
+    .chip { padding: 8px 10px; gap: 8px; font-size: .82rem; border-radius: 12px; }
+    .chip i { width: 28px; height: 28px; border-radius: 9px; font-size: .9rem; }
+    .chip small { font-size: .68rem; }
+    .chip.c1 { top: -18px; right: 4%; } .chip.c2 { top: auto; bottom: -26px; right: 4%; }
+    .stats { grid-template-columns: 1fr 1fr; margin-top: 70px; }
+    .stat:nth-child(3) { border-inline-start: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .stat b { font-size: 1.6rem; }
+    .pains, .bento, .lessons, .vs, .help-fields { grid-template-columns: 1fr; }
+    .bento, .pains { gap: 10px; }
+    .tile, .pain { display: grid; grid-template-columns: 42px 1fr; column-gap: 14px; align-items: start; padding: 16px; }
+    .tile .ic, .pain .ic { grid-row: span 2; margin: 0; width: 42px; height: 42px; font-size: 1.15rem; }
+    .tile h4, .pain h3 { font-size: 1rem; margin: 0; }
+    .tile p, .pain p { font-size: .9rem; }
+    .tile.wide { display: grid; row-gap: 0; }
+    .tile.wide > div:not(.ic) { display: contents; }
+    .lessons { grid-template-columns: 1fr 1fr; gap: 10px; }
+    .lesson .meta { padding: 10px 12px 12px; } .lesson h4 { font-size: .9rem; }
+    .lesson .thumb::after { width: 40px; height: 40px; font-size: .9rem; }
+    .tile.wide { grid-column: auto; }
+    .tabs { flex-wrap: nowrap; overflow-x: auto; justify-content: flex-start; margin-inline: -16px; padding: 4px 16px 10px; scrollbar-width: none; }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab { flex: none; }
+    .panel { padding: 20px; }
+    .phones { gap: 10px; }
+    .phones .mock-phone { width: 30vw !important; border-radius: 20px; padding: 5px; }
+    .phones .mock-phone img { border-radius: 15px; }
+    .phones .mock-phone { padding-top: 14px; } .phones .mock-phone::before { width: 24px; height: 5px; top: 5px; }
+    .phones figcaption { font-size: .82rem; }
+    .phones figcaption small { display: none; }
+    .dl { padding: 24px 18px; border-radius: 24px; }
+    .dl-side { display: none; }
+    .col { padding: 24px; }
+    .offer { padding: 28px 22px; }
+    .final-box { padding: 56px 20px; border-radius: 26px; }
+    footer .wrap { justify-content: center; text-align: center; }
+    .wa-float { display: none; }
+    .mbar { display: flex; gap: 8px; position: fixed; left: 0; right: 0; bottom: 0; z-index: 60; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: rgba(6,14,32,.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-top: 1px solid var(--line2); transform: translateY(110%); transition: transform .35s var(--ease); }
+    .mbar.show { transform: none; }
+    .mbar .btn { flex: 1; padding: 12px 10px; font-size: .92rem; }
+    body { padding-bottom: 76px; }
   }
 </style>
 <script>
@@ -281,62 +377,74 @@
 
 <header>
   <div class="wrap">
-    <a class="brand" href="#"><img class="logo" src="img/logo_180.png" alt="SmartCaisse"><span>Smart<b>Caisse</b></span></a>
+    <a class="brand" href="#"><img src="img/logo_180.png" alt="SmartCaisse" width="36" height="36"><span>Smart<b>Caisse</b></span></a>
     <nav>
       <a href="#features">المميزات</a>
-      <a href="#new">الجديد</a>
-      <a href="#video">الفيديو</a>
+      <a href="#mobile">تطبيق الهاتف</a>
+      <a href="#all">كل الخصائص</a>
       <a href="#lessons">الدروس</a>
-      <a href="#download">التحميل</a>
       <a href="#offer">الأسعار</a>
       <a href="#faq">أسئلة شائعة</a>
     </nav>
-    <a class="btn btn-dl" href="#download">⬇ <span>جرّبه مجانًا</span></a>
+    <a class="btn btn-gold btn-sm" href="#download">⬇ <span>جرّبه مجانًا</span></a>
   </div>
 </header>
 
 <main>
   <!-- héros -->
   <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <span class="tag">نظام كاشير وتسيير تجاري · صُنع في الجزائر</span>
-        <h1>محلّك تحت السيطرة<br>من <em>شاشة واحدة</em></h1>
-        <p class="lead">يجمع SmartCaisse البيع والمخزون والديون والتقسيط وغلق الصندوق في نظام واحد سهل الاستعمال، يعمل على حاسوبك حتى دون إنترنت. اعرف في كل لحظة كم بعت، وكم لك عند زبائنك، وما الذي بقي على رفوفك.</p>
+    <div class="wrap">
+      <div class="hero-text">
+        <a class="new-pill" href="#mobile"><b>جديد 2.9</b> بِع وتابع محلّك من هاتفك ←</a>
+        <h1>محلّك تحت السيطرة<br>من <span class="grad">شاشة واحدة</span></h1>
+        <p class="lead">البيع والمخزون والديون والتقسيط وغلق الصندوق في نظام جزائري واحد، يعمل على حاسوبك حتى دون إنترنت. اعرف في كل لحظة كم بعت، وكم لك عند زبائنك، وما الذي بقي على رفوفك.</p>
         <div class="cta-row">
-          <a class="btn btn-dl pc-only" href="#download">⬇ ابدأ تجربتك المجانية</a>
-          <a class="btn btn-dl phone-only" data-send-link href="#">📩 أرسل رابط التحميل إلى حاسوبك</a>
+          <a class="btn btn-gold pc-only" href="#download">⬇ ابدأ تجربتك المجانية</a>
+          <a class="btn btn-gold phone-only" data-send-link href="#">📩 أرسل رابط التحميل إلى حاسوبك</a>
           <a class="btn btn-wa phone-only" href="#helpForm">💬 نثبّته لك مجانًا</a>
           <a class="btn btn-ghost" href="#video">▶ شاهد العرض في 45 ثانية</a>
         </div>
-        <a class="new-pill" href="#mobile">📱 جديد: بِع وتابع محلك من هاتفك ←</a>
-        <div class="trust"><span>15 يومًا بكل المميزات</span><span>دون بطاقة دفع</span><span>تثبيت وتدريب ودعم</span></div>
+        <div class="checks"><span>15 يومًا بكل المميزات</span><span>دون بطاقة دفع</span><span>تثبيت وتدريب مجاني</span></div>
       </div>
-      <div style="position:relative">
-        <div class="device"><img src="img/dashboard.jpg" alt="لوحة القيادة في SmartCaisse" width="1600" height="867"></div>
-        <div class="float f1"><span class="ltr">39 200 DZD</span><small>مبيعات اليوم</small></div>
-        <div class="float f2">4 أقساط متأخرة<small>تنبيه تلقائي</small></div>
+
+      <div class="stage" id="stage">
+        <div class="glow"></div>
+        <div class="laptop">
+          <div class="lid"><img src="img/dashboard.jpg" alt="لوحة القيادة في SmartCaisse" width="1600" height="867" fetchpriority="high"></div>
+          <div class="base"></div>
+        </div>
+        <div class="mock-phone"><img src="img/mobile_dash.jpg" alt="لوحة صاحب المحل على الهاتف" width="750" height="1520"></div>
+        <div class="chip c1"><i>📈</i><div><span class="ltr">39 200 DZD</span><small>مبيعات اليوم</small></div></div>
+        <div class="chip c2"><i>⏰</i><div>4 أقساط متأخرة<small>تنبيه تلقائي</small></div></div>
+      </div>
+
+      <div class="stats reveal">
+        <div class="stat"><b class="grad">15 يومًا</b><span>تجربة كاملة مجانية</span></div>
+        <div class="stat"><b>دون إنترنت</b><span>البيع لا يتوقف أبدًا</span></div>
+        <div class="stat"><b>+90</b><span>اختبارًا آليًا قبل كل إصدار</span></div>
+        <div class="stat"><b dir="ltr">7 → 11</b><span>من Windows 7 إلى 11</span></div>
       </div>
     </div>
   </section>
 
   <!-- problèmes -->
-  <section>
+  <section class="grain">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">التحدّي اليومي</span><h2>أربع مشكلات تستنزف أرباح المحل بصمت</h2></div>
+      <div class="sec-head reveal"><span class="eyebrow">التحدّي اليومي</span><h2>أربع مشكلات تستنزف أرباح المحل بصمت</h2></div>
       <div class="pains">
         <div class="pain reveal"><div class="ic">؟</div><h3>فروقات في الصندوق</h3><p>في نهاية اليوم لا يطابق المبلغ ما بِيع، ولا أحد يعرف أين ذهب الفرق.</p></div>
         <div class="pain reveal"><div class="ic">✗</div><h3>ديون بلا متابعة</h3><p>«سجّلها عليّ» تتحوّل مع الوقت إلى مبالغ منسية ودفاتر ضائعة.</p></div>
         <div class="pain reveal"><div class="ic">!</div><h3>أقساط متأخرة</h3><p>زبون تأخّر ثلاثة أشهر، ولم تنتبه إلا بعد فوات الأوان.</p></div>
         <div class="pain reveal"><div class="ic">⌛</div><h3>وقت ضائع عند الكاشير</h3><p>الحساب اليدوي يبطئ البيع، ويُرهق البائع، ويُطيل الطابور.</p></div>
       </div>
+      <p class="bridge reveal">SmartCaisse يحلّها الأربع، <span>من اليوم الأول.</span></p>
     </div>
   </section>
 
   <!-- vidéo -->
   <section id="video" style="padding-top:20px">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">في 45 ثانية</span><h2>شاهد كيف يعمل SmartCaisse</h2></div>
+      <div class="sec-head reveal"><span class="eyebrow">في 45 ثانية</span><h2>شاهد كيف يعمل SmartCaisse</h2></div>
       <div class="video-box reveal"><video controls preload="metadata" playsinline poster="img/poster_promo.jpg" src="videos/promo.mp4"></video></div>
     </div>
   </section>
@@ -344,105 +452,103 @@
   <!-- fonctions -->
   <section id="features">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">المميزات</span><h2>كل ما يحتاجه محلّك، في نظام واحد متكامل</h2><p>جميع الصور من البرنامج نفسه، ببيانات تجريبية.</p></div>
+      <div class="sec-head reveal"><span class="eyebrow">المميزات</span><h2>كل ما يحتاجه محلّك، <span class="grad">في نظام واحد متكامل</span></h2><p>جميع الصور من البرنامج نفسه، ببيانات تجريبية.</p></div>
 
-      <div class="feature reveal">
-        <div><span class="num">1</span><h3>البيع السريع</h3><p>بيع أسرع، وطابور أقصر، وزبون راضٍ.</p>
-          <ul><li>مسح الباركود أو البحث بالاسم أو بالرقم التسلسلي</li><li>الدفع نقدًا أو بالبطاقة أو بالشيك أو بطريقة مختلطة</li><li>تذكرة حرارية أو فاتورة A4، مع تحديث المخزون تلقائيًا</li></ul></div>
-        <div class="shot"><img src="img/vente.jpg" alt="البيع السريع في SmartCaisse" loading="lazy"></div>
+      <div class="tabs reveal" role="tablist">
+        <button class="tab" role="tab" aria-selected="true" data-tab="0">🛒 البيع السريع</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="1">📦 الجملة</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="2">📅 التقسيط</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="3">🔒 غلق الصندوق</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="4">👥 الزبائن والديون</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="5">🚚 المشتريات والمخزون</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="6">💡 مستشار المحل</button>
       </div>
 
-      <div class="feature reveal">
-        <div><span class="num">2</span><h3>البيع بالجملة</h3><p>طلبية من عشرات المنتجات تُنجَز في دقيقة.</p>
-          <ul><li>إضافة منتجات متعددة دفعة واحدة (F10)</li><li>البيع بالقطعة أو بالكرتونة</li><li>استيراد طلبية جاهزة من Excel بنسخ ولصق</li></ul></div>
-        <div class="shot"><img src="img/gros.jpg" alt="البيع بالجملة في SmartCaisse" loading="lazy"></div>
-      </div>
-
-      <div class="feature reveal">
-        <div><span class="num">3</span><h3>البيع بالتقسيط</h3><p>تحصيل منظّم، وتنبيه قبل أن يتأخر القسط.</p>
-          <ul><li>عقود بالتسبيق وعدد الأشهر، وجدول أقساط آلي</li><li>تنبيه يومي بالأقساط المتأخرة والقريبة</li><li>تذكير عبر واتساب، ومتابعة اقتطاعات CCP والشيكات</li></ul></div>
-        <div class="shot"><img src="img/taksit.jpg" alt="البيع بالتقسيط في SmartCaisse" loading="lazy"></div>
-      </div>
-
-      <div class="feature reveal">
-        <div><span class="num">4</span><h3>غلق الصندوق</h3><p>رقابة صارمة تحمي مالك دون أن تُثقل عملك.</p>
-          <ul><li>عدّ أعمى: البائع لا يرى المبلغ المنتظر</li><li>تبرير إلزامي وموافقة المسيّر عند تجاوز الفارق المسموح</li><li>تقرير Z مرقّم لا يقبل التعديل</li></ul></div>
-        <div class="shot"><img src="img/c_ecart.jpg" alt="غلق الصندوق في SmartCaisse" loading="lazy"></div>
-      </div>
-
-      <div class="feature reveal">
-        <div><span class="num">5</span><h3>الزبائن والديون</h3><p>تعرف في لحظة كم لك عند كل زبون.</p>
-          <ul><li>رصيد محدَّث وسجل كامل لكل زبون</li><li>تحصيل نقدًا أو بالشيك أو بالتحويل</li><li>كشف حساب مطبوع وتذكير عبر واتساب</li></ul></div>
-        <div class="shot"><img src="img/clients.jpg" alt="الزبائن والديون في SmartCaisse" loading="lazy"></div>
-      </div>
-
-      <div class="feature reveal">
-        <div><span class="num">6</span><h3>المشتريات والمخزون</h3><p>فاتورة المورّد كاملة في إدخال واحد.</p>
-          <ul><li>جدول على طريقة Excel يتعرّف على المنتج من الباركود</li><li>لصق أسطر الفاتورة مباشرة من Excel</li><li>تحديث المخزون وتسجيل دين المورّد ومصدر الدفع تلقائيًا</li></ul></div>
-        <div class="shot"><img src="img/achat_drop.jpg" alt="المشتريات والمخزون في SmartCaisse" loading="lazy"></div>
-      </div>
-
-      <div class="feature reveal">
-        <div><span class="num">7</span><h3>مستشار المحل <span class="new-badge">جديد</span></h3><p>برنامجك يحلّل محلّك كل يوم ويقول لك ماذا تفعل.</p>
-          <ul><li>المنتجات التي ستنفد خلال أسبوع، والكمية المقترح طلبها</li><li>الزبائن الذين لم يدفعوا منذ 30 يومًا، ومجموع ما عليهم</li><li>أكثر المنتجات ربحًا، والسلع الراكدة، وتطوّر مبيعات الأسبوع</li></ul></div>
-        <div class="shot"><img src="img/advisor.jpg" alt="مستشار المحل في SmartCaisse" loading="lazy"></div>
-      </div>
-
-      <div class="grid-mini" style="margin-top:30px">
-        <div class="mini reveal"><div class="ic">↩️</div><h4>المرتجعات</h4><p>إرجاع بالسعر الحقيقي مع إشعار دائن (Avoir) مرقّم.</p></div>
-        <div class="mini reveal"><div class="ic">🛡️</div><h4>الضمان</h4><p>التحقق من الضمان بالرقم التسلسلي في ثوانٍ.</p></div>
-        <div class="mini reveal"><div class="ic">☁️</div><h4>نسخ سحابي مشفّر</h4><p>نسخة يومية مشفّرة على Google Drive أو OneDrive.</p></div>
-        <div class="mini reveal"><div class="ic">📊</div><h4>التقارير والأرباح</h4><p>المبيعات والهوامش وصافي الربح كل شهر.</p></div>
-        <div class="mini reveal"><div class="ic">👥</div><h4>المستخدمون والصلاحيات</h4><p>حساب للمسيّر وآخر لكل بائع، بصلاحيات محدّدة.</p></div>
-        <div class="mini reveal"><div class="ic">🖨️</div><h4>الطباعة</h4><p>تذاكر حرارية 80 مم وفواتير A4 احترافية.</p></div>
-        <div class="mini reveal"><div class="ic">🔄</div><h4>تحديثات تلقائية</h4><p>تصلك التحسينات الجديدة دون أي تدخل منك.</p></div>
-        <div class="mini reveal"><div class="ic">📴</div><h4>يعمل دون إنترنت</h4><p>يعمل محليًا على حاسوبك، بسرعة وأمان.</p></div>
+      <div class="panels reveal">
+        <div class="panel on" role="tabpanel">
+          <div><h3>البيع السريع</h3><p class="sub">بيع أسرع، وطابور أقصر، وزبون راضٍ.</p>
+            <ul><li>مسح الباركود أو البحث بالاسم أو بالرقم التسلسلي</li><li>الدفع نقدًا أو بالبطاقة أو بالشيك أو بطريقة مختلطة</li><li>تذكرة حرارية أو فاتورة A4، مع تحديث المخزون تلقائيًا</li></ul></div>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/vente.jpg" alt="البيع السريع في SmartCaisse" loading="lazy"></div>
+        </div>
+        <div class="panel" role="tabpanel">
+          <div><h3>البيع بالجملة</h3><p class="sub">طلبية من عشرات المنتجات تُنجَز في دقيقة.</p>
+            <ul><li>إضافة منتجات متعددة دفعة واحدة (F10)</li><li>البيع بالقطعة أو بالكرتونة</li><li>استيراد طلبية جاهزة من Excel بنسخ ولصق</li></ul></div>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/gros.jpg" alt="البيع بالجملة في SmartCaisse" loading="lazy"></div>
+        </div>
+        <div class="panel" role="tabpanel">
+          <div><h3>البيع بالتقسيط</h3><p class="sub">تحصيل منظّم، وتنبيه قبل أن يتأخر القسط.</p>
+            <ul><li>عقود بالتسبيق وعدد الأشهر، وجدول أقساط آلي</li><li>تنبيه يومي بالأقساط المتأخرة والقريبة</li><li>تذكير عبر واتساب، ومتابعة اقتطاعات CCP والشيكات</li></ul></div>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/taksit.jpg" alt="البيع بالتقسيط في SmartCaisse" loading="lazy"></div>
+        </div>
+        <div class="panel" role="tabpanel">
+          <div><h3>غلق الصندوق</h3><p class="sub">رقابة صارمة تحمي مالك دون أن تُثقل عملك.</p>
+            <ul><li>عدّ أعمى: البائع لا يرى المبلغ المنتظر</li><li>تبرير إلزامي وموافقة المسيّر عند تجاوز الفارق المسموح</li><li>تقرير Z مرقّم لا يقبل التعديل</li></ul></div>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/c_ecart.jpg" alt="غلق الصندوق في SmartCaisse" loading="lazy"></div>
+        </div>
+        <div class="panel" role="tabpanel">
+          <div><h3>الزبائن والديون</h3><p class="sub">تعرف في لحظة كم لك عند كل زبون.</p>
+            <ul><li>رصيد محدَّث وسجل كامل لكل زبون</li><li>تحصيل نقدًا أو بالشيك أو بالتحويل</li><li>كشف حساب مطبوع وتذكير عبر واتساب</li></ul></div>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/clients.jpg" alt="الزبائن والديون في SmartCaisse" loading="lazy"></div>
+        </div>
+        <div class="panel" role="tabpanel">
+          <div><h3>المشتريات والمخزون</h3><p class="sub">فاتورة المورّد كاملة في إدخال واحد.</p>
+            <ul><li>جدول على طريقة Excel يتعرّف على المنتج من الباركود</li><li>لصق أسطر الفاتورة مباشرة من Excel</li><li>تحديث المخزون وتسجيل دين المورّد ومصدر الدفع تلقائيًا</li></ul></div>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/achat_drop.jpg" alt="المشتريات والمخزون في SmartCaisse" loading="lazy"></div>
+        </div>
+        <div class="panel" role="tabpanel">
+          <div><h3>مستشار المحل <span class="badge-new">ذكي</span></h3><p class="sub">برنامجك يحلّل محلّك كل يوم ويقول لك ماذا تفعل.</p>
+            <ul><li>المنتجات التي ستنفد خلال أسبوع، والكمية المقترح طلبها</li><li>الزبائن الذين لم يدفعوا منذ 30 يومًا، ومجموع ما عليهم</li><li>أكثر المنتجات ربحًا، والسلع الراكدة، وتطوّر مبيعات الأسبوع</li></ul></div>
+          <div class="shot"><div class="bar"><i></i><i></i><i></i></div><img src="img/advisor.jpg" alt="مستشار المحل في SmartCaisse" loading="lazy"></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- nouveautés -->
-  <section id="mobile" class="news">
+  <!-- mobile -->
+  <section id="mobile" class="mobile-sec">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">جديد الإصدار 2.9 · نسخة <bdi dir="ltr">Pro · Facilité</bdi></span><h2>📱 محلّك في جيبك</h2><p>بِع من هاتفك وتابع محلك وأنت في أي ركن منه، على Wi-Fi المحل ودون تثبيت أي تطبيق. وتيليغرام يوصلك أرقامك حتى وأنت بعيد.</p></div>
-      <div class="appshots reveal">
-        <figure class="appshot"><div class="screen"><img src="img/mobile_sell.jpg" alt="شاشة البيع على الهاتف" loading="lazy"></div><figcaption>البيع بالكاميرا<small>صوّر الباركود وأضف للسلة</small></figcaption></figure>
-        <figure class="appshot"><div class="screen"><img src="img/mobile_pay.jpg" alt="الدفع بالدين والتخفيض على الهاتف" loading="lazy"></div><figcaption>الدين والتخفيض<small>زبون مسجّل ودفع جزئي</small></figcaption></figure>
-        <figure class="appshot"><div class="screen"><img src="img/mobile_dash.jpg" alt="لوحة صاحب المحل على الهاتف" loading="lazy"></div><figcaption>لوحة صاحب المحل<small>مبيعات اليوم والربح والصندوق</small></figcaption></figure>
+      <div class="sec-head reveal"><span class="eyebrow">جديد الإصدار 2.9 · نسخة <bdi dir="ltr">Pro · Facilité</bdi></span><h2>📱 محلّك <span class="grad">في جيبك</span></h2><p>بِع من هاتفك وتابع محلك وأنت في أي ركن منه، على Wi-Fi المحل ودون تثبيت أي تطبيق. وتيليغرام يوصلك أرقامك حتى وأنت بعيد.</p></div>
+      <div class="phones reveal">
+        <figure><div class="mock-phone"><img src="img/mobile_sell.jpg" alt="شاشة البيع على الهاتف" loading="lazy" width="750" height="1520"></div><figcaption>البيع بالكاميرا<small>صوّر الباركود وأضف للسلة</small></figcaption></figure>
+        <figure><div class="mock-phone"><img src="img/mobile_dash.jpg" alt="لوحة صاحب المحل على الهاتف" loading="lazy" width="750" height="1520"></div><figcaption>لوحة صاحب المحل<small>مبيعات اليوم والربح والصندوق</small></figcaption></figure>
+        <figure><div class="mock-phone"><img src="img/mobile_pay.jpg" alt="الدفع بالدين والتخفيض على الهاتف" loading="lazy" width="750" height="1520"></div><figcaption>الدين والتخفيض<small>زبون مسجّل ودفع جزئي</small></figcaption></figure>
       </div>
-      <div class="grid-mini">
-        <div class="mini reveal"><div class="ic">📷</div><h4>البيع بكاميرا الهاتف</h4><p>صوّر الباركود أو ابحث بالاسم، وبِع نقدًا أو بالدين لزبون مسجّل، مع التخفيض والطابع. الأسعار تأتي دائمًا من الحاسوب.</p></div>
-        <div class="mini reveal"><div class="ic">📊</div><h4>لوحة صاحب المحل</h4><p>مبيعات اليوم مقارنة بالأمس، والربح، والنقد في الصندوق الآن، والأكثر مبيعًا، والسلع التي قاربت على النفاد.</p></div>
-        <div class="mini reveal"><div class="ic">🧾</div><h4>التذكرة وواتساب</h4><p>تُطبع التذكرة على طابعة الحاسوب، أو تُرسل الفاتورة إلى الزبون عبر واتساب بلمسة واحدة.</p></div>
-        <div class="mini reveal"><div class="ic">✈️</div><h4>محلك وأنت بعيد</h4><p>اكتب «اليوم» أو «الصندوق» أو «المخزون» لبوت تيليغرام، فيرد عليك البرنامج بأرقام اللحظة.</p></div>
+      <div class="bento">
+        <div class="tile reveal"><div class="ic">📷</div><h4>البيع بكاميرا الهاتف</h4><p>صوّر الباركود أو ابحث بالاسم، وبِع نقدًا أو بالدين لزبون مسجّل، مع التخفيض والطابع. الأسعار تأتي دائمًا من الحاسوب.</p></div>
+        <div class="tile reveal"><div class="ic">📊</div><h4>لوحة صاحب المحل</h4><p>مبيعات اليوم مقارنة بالأمس، والربح، والنقد في الصندوق الآن، والأكثر مبيعًا، والسلع التي قاربت على النفاد.</p></div>
+        <div class="tile reveal"><div class="ic">🧾</div><h4>التذكرة وواتساب</h4><p>تُطبع التذكرة على طابعة الحاسوب، أو تُرسل الفاتورة إلى الزبون عبر واتساب بلمسة واحدة.</p></div>
+        <div class="tile reveal"><div class="ic">✈️</div><h4>محلك وأنت بعيد</h4><p>اكتب «اليوم» أو «الصندوق» أو «المخزون» لبوت تيليغرام، فيرد عليك البرنامج بأرقام اللحظة.</p></div>
       </div>
     </div>
   </section>
 
-  <section id="new" class="news">
+  <!-- tout inclus -->
+  <section id="all" class="grain">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">جديد الإصدار 2.8</span><h2>12 ميزة جديدة، مجانًا لكل زبائننا</h2><p>تصلك تلقائيًا عبر التحديث، دون أن تفقد أي معلومة.</p></div>
-      <div class="grid-mini">
-        <div class="mini reveal"><div class="ic">⚖️</div><h4>الميزان وشاشة الزبون</h4><p>قراءة باركود الميزان بالوزن أو بالسعر، وشاشة ثانية يرى عليها الزبون المبلغ.</p></div>
-        <div class="mini reveal"><div class="ic">🎁</div><h4>العروض ونقاط الوفاء</h4><p>تخفيضات تُطبَّق تلقائيًا، ونقاط يجمعها الزبون ويستعملها في مشترياته.</p></div>
-        <div class="mini reveal"><div class="ic">🛠️</div><h4>ورشة الصيانة</h4><p>وصل إصلاح مرقّم، ومتابعة الحالة، وتسبيق، وإشعار الزبون عبر واتساب.</p></div>
-        <div class="mini reveal"><div class="ic">🏷️</div><h4>ملصقات الباركود والأسعار</h4><p>اطبع ملصقات منتجاتك، مع باركود داخلي تلقائي للسلع التي لا تحمل باركود.</p></div>
-        <div class="mini reveal"><div class="ic">🔎</div><h4>بحث ذكي</h4><p>يجد المنتج أو الزبون حتى مع خطأ في الكتابة أو اختلاف الهمزة.</p></div>
-        <div class="mini reveal"><div class="ic">📈</div><h4>حماية هامش الربح</h4><p>تنبيه عند البيع تحت الهامش الأدنى، وحساب السعر من نسبة الربح.</p></div>
-        <div class="mini reveal"><div class="ic">🔐</div><h4>صلاحيات دقيقة</h4><p>حدّد لكل بائع ما يمكنه فعله: التخفيض، والخسائر، وكل قائمة على حدة.</p></div>
-        <div class="mini reveal"><div class="ic">🧾</div><h4>سجلّ نشاط غير قابل للتزوير</h4><p>كل عملية حساسة موقّعة ومتسلسلة، مع زر للتحقق من سلامة السجلّ.</p></div>
-        <div class="mini reveal"><div class="ic">💾</div><h4>إصلاح تلقائي للبيانات</h4><p>نقطة استرجاع قبل كل تحديث أو استيراد، وفحص للبيانات عند كل تشغيل.</p></div>
-        <div class="mini reveal"><div class="ic">✈️</div><h4>نسخة يومية على تيليغرام</h4><p>نسخة مشفّرة من بياناتك تصلك على تيليغرام كل يوم.</p></div>
-        <div class="mini reveal"><div class="ic">🌙</div><h4>الوضع الليلي</h4><p>واجهة داكنة مريحة للعين في ساعات العمل الطويلة.</p></div>
-        <div class="mini reveal"><div class="ic">❓</div><h4>مساعدة بالفيديو (F1)</h4><p>اضغط F1 في أي نافذة لتشاهد درسًا قصيرًا يشرحها.</p></div>
+      <div class="sec-head reveal"><span class="eyebrow">كل شيء مشمول</span><h2>تفاصيل صغيرة <span class="grad">تصنع فرقًا كبيرًا</span></h2><p>خصائص تصلك وتتحسّن تلقائيًا مع كل تحديث، دون أن تفقد أي معلومة.</p></div>
+      <div class="bento">
+        <div class="tile wide reveal"><div class="ic">⚖️</div><div><h4>الميزان وشاشة الزبون</h4><p>قراءة باركود الميزان بالوزن أو بالسعر، وشاشة ثانية يرى عليها الزبون ما يشتريه والمبلغ.</p></div></div>
+        <div class="tile wide reveal"><div class="ic">🎁</div><div><h4>العروض ونقاط الوفاء</h4><p>تخفيضات تُطبَّق تلقائيًا، ونقاط يجمعها الزبون ويستعملها في مشترياته.</p></div></div>
+        <div class="tile reveal"><div class="ic">↩️</div><h4>المرتجعات</h4><p>إرجاع بالسعر الحقيقي مع إشعار دائن (Avoir) مرقّم.</p></div>
+        <div class="tile reveal"><div class="ic">🛡️</div><h4>الضمان</h4><p>التحقق من الضمان بالرقم التسلسلي في ثوانٍ.</p></div>
+        <div class="tile reveal"><div class="ic">🛠️</div><h4>ورشة الصيانة</h4><p>وصل إصلاح مرقّم، ومتابعة الحالة، وتسبيق، وإشعار الزبون عبر واتساب.</p></div>
+        <div class="tile reveal"><div class="ic">🏷️</div><h4>ملصقات الباركود</h4><p>اطبع ملصقات منتجاتك، مع باركود داخلي للسلع التي لا تحمل باركود.</p></div>
+        <div class="tile reveal"><div class="ic">📊</div><h4>التقارير والأرباح</h4><p>المبيعات والهوامش وصافي الربح كل شهر.</p></div>
+        <div class="tile reveal"><div class="ic">📈</div><h4>حماية هامش الربح</h4><p>تنبيه عند البيع تحت الهامش الأدنى، وحساب السعر من نسبة الربح.</p></div>
+        <div class="tile reveal"><div class="ic">🔎</div><h4>بحث ذكي</h4><p>يجد المنتج أو الزبون حتى مع خطأ في الكتابة أو اختلاف الهمزة.</p></div>
+        <div class="tile reveal"><div class="ic">🖨️</div><h4>الطباعة</h4><p>تذاكر حرارية 80 مم وفواتير A4 احترافية.</p></div>
+        <div class="tile reveal"><div class="ic">👥</div><h4>مستخدمون وصلاحيات</h4><p>حساب للمسيّر وآخر لكل بائع، وتحدّد بدقة ما يمكن لكل واحد فعله.</p></div>
+        <div class="tile reveal"><div class="ic">💾</div><h4>إصلاح تلقائي للبيانات</h4><p>نقطة استرجاع قبل كل تحديث أو استيراد، وفحص عند كل تشغيل.</p></div>
+        <div class="tile reveal"><div class="ic">🌙</div><h4>الوضع الليلي</h4><p>واجهة داكنة مريحة للعين في ساعات العمل الطويلة.</p></div>
+        <div class="tile reveal"><div class="ic">❓</div><h4>مساعدة بالفيديو (F1)</h4><p>اضغط F1 في أي نافذة لتشاهد درسًا قصيرًا يشرحها.</p></div>
       </div>
     </div>
   </section>
 
   <!-- avant / après -->
-  <section style="padding-top:20px">
+  <section style="padding-top:30px">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">الفرق واضح</span><h2>قبل SmartCaisse وبعده</h2></div>
+      <div class="sec-head reveal"><span class="eyebrow">الفرق واضح</span><h2>قبل SmartCaisse وبعده</h2></div>
       <div class="vs">
         <div class="col bad reveal"><h3>بدون نظام</h3><ul>
           <li><b>✗</b>دفتر ديون معرّض للضياع</li><li><b>✗</b>فروقات صندوق بلا تفسير</li><li><b>✗</b>أقساط تُنسى</li><li><b>✗</b>مخزون لا تُعرف حقيقته</li><li><b>✗</b>بيانات تضيع مع أي عطل</li></ul></div>
@@ -455,7 +561,7 @@
   <!-- leçons -->
   <section id="lessons">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">تعلّم في دقيقة</span><h2>دروس قصيرة لكل ميزة</h2><p>اختر الدرس الذي يهمّك وشاهده الآن.</p></div>
+      <div class="sec-head reveal"><span class="eyebrow">تعلّم في دقيقة</span><h2>دروس قصيرة لكل ميزة</h2><p>اختر الدرس الذي يهمّك وشاهده الآن.</p></div>
       <div class="lessons" id="lessonGrid"></div>
     </div>
   </section>
@@ -463,30 +569,29 @@
   <!-- téléchargement -->
   <section id="download">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">ابدأ اليوم</span><h2>جرّب SmartCaisse مجانًا لمدة 15 يومًا</h2><p>النسخة الكاملة بكل مميزاتها، دون بطاقة دفع ودون أي التزام.</p></div>
-      <div class="dl-box reveal">
+      <div class="sec-head reveal"><span class="eyebrow">ابدأ اليوم</span><h2>جرّب SmartCaisse <span class="grad">مجانًا لمدة 15 يومًا</span></h2><p>النسخة الكاملة بكل مميزاتها، دون بطاقة دفع ودون أي التزام.</p></div>
+      <div class="dl reveal">
         <div>
-          <div class="dl-trust" style="display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.92rem;margin:0 0 18px;opacity:.9">
-            <span>✔ الإصدار 2.9.2</span><span>✔ Windows 10 و11 (64 بت)</span><span>✔ يعمل بدون إنترنت</span><span>✔ بلا بطاقة دفع</span>
-          </div>
-          <ol class="dl-steps">
+          <div class="pills"><span>الإصدار 2.9.2</span><span>Windows 10 و11 (64 بت)</span><span>يعمل دون إنترنت</span><span>بلا بطاقة دفع</span></div>
+          <ol class="steps">
             <li><div><b>حمّل البرنامج</b><span>ملف تثبيت واحد لنظام Windows، بحجم 60 ميغابايت تقريبًا.</span></div></li>
             <li><div><b>ثبّته في دقيقة</b><span>إن ظهرت نافذة Windows الزرقاء، اختر «Informations complémentaires» ثم «Exécuter quand même». تظهر هذه النافذة مع كل برنامج جديد، ولا تعني أي خطر.</span></div></li>
             <li><div><b>استخدمه بحرية 15 يومًا</b><span>اختر «متابعة فترة التجربة»، وابدأ البيع وإدخال منتجاتك فورًا.</span></div></li>
             <li><div><b>فعّله بنقرة واحدة</b><span>اضغط «اشترِ الآن عبر واتساب» داخل البرنامج، وتصلك رخصة التفعيل. كل ما أدخلته يبقى كما هو.</span></div></li>
           </ol>
-          <div class="cta-row pc-only" style="margin-top:24px">
-            <a class="btn btn-dl" href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Setup.exe" rel="nofollow" data-dl>⬇ تحميل SmartCaisse لـ Windows</a>
+          <div class="dl-cta pc-only">
+            <a class="btn btn-gold" href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Setup.exe" rel="nofollow" data-dl>⬇ تحميل SmartCaisse لـ Windows</a>
           </div>
           <div class="phone-card phone-only">
             <b>💻 البرنامج يُثبَّت على حاسوب Windows</b>
             <span>أنت تتصفح الآن من الهاتف. أرسل الرابط إلى نفسك على واتساب وافتحه من الحاسوب، أو اترك اسمك في الأسفل ونثبّته لك مجانًا.</span>
-            <a class="btn btn-dl" data-send-link href="#">📩 أرسل الرابط إلى حاسوبك</a>
+            <a class="btn btn-gold" data-send-link href="#">📩 أرسل الرابط إلى حاسوبك</a>
           </div>
-          <div class="after-dl" id="afterDl" hidden style="margin-top:14px;padding:12px 14px;border-radius:12px;border:1px solid var(--gold);display:grid;gap:4px">
+          <div class="after-dl" id="afterDl" hidden>
             <b>✅ بدأ تحميل البرنامج</b>
             <span>إن واجهتك صعوبة في التثبيت، اترك اسمك وولايتك في الأسفل ونساعدك مجانًا على واتساب.</span>
           </div>
+          <div class="dl-req pc-only">حاسوبك بـ Windows 7 أو 8 أو 8.1؟ <a href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Win7_Setup.exe" rel="nofollow" data-dl>⬇ حمّل نسخة Windows 7</a> (32 و64 بت)</div>
           <form class="help-form" id="helpForm" novalidate>
             <div class="help-head"><b>تريد أن نساعدك في التثبيت مجانًا؟</b><span>اكتب اسمك وولايتك، ونكمل معك على واتساب.</span></div>
             <div class="help-fields">
@@ -497,11 +602,10 @@
             <p class="help-err" id="helpErr" hidden>اكتب اسمك أولًا.</p>
             <small class="help-note">يصلنا رقمك من واتساب فقط، ونستعمله للتواصل معك بخصوص البرنامج. التحميل متاح دون هذه الخطوة.</small>
           </form>
-          <div class="dl-req">متوافق مع Windows 10 و Windows 11 (64 بت) · يعمل دون اتصال بالإنترنت</div>
-          <div class="dl-req pc-only">حاسوبك بـ Windows 7 أو 8 أو 8.1؟ <a href="https://github.com/smartcaisse-dz/smartcaisse-updates/releases/latest/download/SmartCaisse_Win7_Setup.exe" rel="nofollow" data-dl style="color:var(--gold);font-weight:700">⬇ حمّل نسخة Windows 7</a> (32 و64 بت)</div>
         </div>
-        <div>
-          <div class="smartscreen" aria-hidden="true">
+        <div class="dl-side">
+          <h3>عند التثبيت قد تظهر هذه النافذة:</h3>
+          <div class="ss" aria-hidden="true">
             <h4>Windows a protégé votre ordinateur</h4>
             <p>Microsoft Defender SmartScreen a empêché le démarrage d'une application non reconnue…</p>
             <span class="link">Informations complémentaires</span>
@@ -514,18 +618,18 @@
   </section>
 
   <!-- confiance -->
-  <section id="trust" class="whytrust">
+  <section id="trust" class="grain">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">بياناتك في أمان</span><h2>لماذا تثق بـ SmartCaisse؟</h2><p>برنامج جزائري مبني ليحمي مالك وبياناتك، ويبقى يعمل مهما حدث.</p></div>
-      <div class="grid-mini">
-        <div class="mini reveal"><div class="ic">🇩🇿</div><h4>صُنع في الجزائر</h4><p>مبني لمحلاتنا: الطابع الجبائي، والتقسيط بـ CCP، والدينار، ودعم بالعربية عبر واتساب.</p></div>
-        <div class="mini reveal"><div class="ic">📴</div><h4>يعمل دون إنترنت</h4><p>بياناتك على حاسوبك أنت، والبيع لا يتوقف إذا انقطع الإنترنت.</p></div>
-        <div class="mini reveal"><div class="ic">🧾</div><h4>سجلّ لا يُزوَّر</h4><p>كل عملية حساسة موقّعة ومتسلسلة: لا حذف ولا تعديل خفي من أي بائع.</p></div>
-        <div class="mini reveal"><div class="ic">☁️</div><h4>نسخة مشفّرة كل يوم</h4><p>نسخة احتياطية مشفّرة على السحابة أو تيليغرام، ونقطة استرجاع قبل كل تحديث.</p></div>
-        <div class="mini reveal"><div class="ic">🔄</div><h4>تحديثات تلقائية موقّعة</h4><p>تصلك الميزات الجديدة تلقائيًا، والبرنامج يرفض أي ملف غير موقّع منا.</p></div>
-        <div class="mini reveal"><div class="ic">✅</div><h4>مُختبر قبل كل إصدار</h4><p>أكثر من 90 اختبارًا آليًا تمر على البيع والصندوق والديون قبل أن يصلك أي تحديث.</p></div>
-        <div class="mini reveal"><div class="ic">🔐</div><h4>صلاحيات لكل بائع</h4><p>حدّد ما يراه ويفعله كل بائع: التخفيض، والخسارة، والتقارير.</p></div>
-        <div class="mini reveal"><div class="ic">🎓</div><h4>تثبيت وتدريب مجاني</h4><p>نثبّته لك وندرّبك، والدعم والتحديثات مجانية في السنة الأولى.</p></div>
+      <div class="sec-head reveal"><span class="eyebrow">بياناتك في أمان</span><h2>لماذا تثق بـ SmartCaisse؟</h2><p>برنامج جزائري مبني ليحمي مالك وبياناتك، ويبقى يعمل مهما حدث.</p></div>
+      <div class="bento">
+        <div class="tile reveal"><div class="ic">🇩🇿</div><h4>صُنع في الجزائر</h4><p>مبني لمحلاتنا: الطابع الجبائي، والتقسيط بـ CCP، والدينار، ودعم بالعربية عبر واتساب.</p></div>
+        <div class="tile reveal"><div class="ic">📴</div><h4>يعمل دون إنترنت</h4><p>بياناتك على حاسوبك أنت، والبيع لا يتوقف إذا انقطع الإنترنت.</p></div>
+        <div class="tile reveal"><div class="ic">🧾</div><h4>سجلّ لا يُزوَّر</h4><p>كل عملية حساسة موقّعة ومتسلسلة: لا حذف ولا تعديل خفي من أي بائع.</p></div>
+        <div class="tile reveal"><div class="ic">☁️</div><h4>نسخة مشفّرة كل يوم</h4><p>نسخة احتياطية مشفّرة على السحابة أو تيليغرام، ونقطة استرجاع قبل كل تحديث.</p></div>
+        <div class="tile reveal"><div class="ic">🔄</div><h4>تحديثات موقّعة</h4><p>تصلك الميزات الجديدة تلقائيًا، والبرنامج يرفض أي ملف غير موقّع منا.</p></div>
+        <div class="tile reveal"><div class="ic">✅</div><h4>مُختبر قبل كل إصدار</h4><p>أكثر من 90 اختبارًا آليًا تمر على البيع والصندوق والديون قبل أن يصلك أي تحديث.</p></div>
+        <div class="tile reveal"><div class="ic">🔐</div><h4>صلاحيات لكل بائع</h4><p>حدّد ما يراه ويفعله كل بائع: التخفيض، والخسارة، والتقارير.</p></div>
+        <div class="tile reveal"><div class="ic">🎓</div><h4>تثبيت وتدريب مجاني</h4><p>نثبّته لك وندرّبك، والدعم والتحديثات مجانية في السنة الأولى.</p></div>
       </div>
     </div>
   </section>
@@ -533,29 +637,27 @@
   <!-- offre -->
   <section id="offer">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">الأسعار</span><h2>نسخة لكل نشاط، بسعر واضح</h2><p>ترخيص دائم تدفعه مرة واحدة. جرّب أي نسخة مجانًا لمدة 15 يومًا قبل أن تقرّر.</p></div>
-      <div class="offers three">
+      <div class="sec-head reveal"><span class="eyebrow">الأسعار</span><h2>نسخة لكل نشاط، <span class="grad">بسعر واضح</span></h2><p>ترخيص دائم تدفعه مرة واحدة. جرّب أي نسخة مجانًا لمدة 15 يومًا قبل أن تقرّر.</p></div>
+      <div class="offers">
         <div class="offer reveal">
           <h3>Essentiel</h3><div class="who">للمحلات الصغيرة: مواد غذائية، مكتبات، ملابس</div>
-          <div class="price"><span class="ltr">19 000</span> دج</div><div class="per">ترخيص دائم · دفعة واحدة</div>
-          <ul><li class="">البيع السريع بالباركود</li><li class="">المخزون والمشتريات والموردون</li><li class="">الزبائن والديون</li><li class="">غلق الصندوق وتقرير Z والمصاريف</li><li class="">النسخ الاحتياطي على الجهاز</li><li class="no">البيع بالجملة والتقارير</li><li class="no">تطبيق الهاتف</li><li class="no">البيع بالتقسيط</li></ul>
-          <a class="btn btn-ghost wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Essentiel." href="#">اختر Essentiel</a>
+          <div class="price"><span class="ltr">19 000</span> <small>دج</small></div><div class="per">ترخيص دائم · دفعة واحدة</div>
+          <ul><li>البيع السريع بالباركود</li><li>المخزون والمشتريات والموردون</li><li>الزبائن والديون</li><li>غلق الصندوق وتقرير Z والمصاريف</li><li>النسخ الاحتياطي على الجهاز</li><li class="no">البيع بالجملة والتقارير</li><li class="no">تطبيق الهاتف</li><li class="no">البيع بالتقسيط</li></ul>
+          <a class="btn btn-ghost btn-block wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Essentiel." href="#">اختر Essentiel</a>
         </div>
-
         <div class="offer main reveal">
+          <span class="ribbon">ننصح بها لأغلب المحلات</span>
           <h3>Pro</h3><div class="who">للمحلات المتوسطة والجملة ونصف الجملة</div>
-          <div class="price"><span class="ltr">35 000</span> دج</div><div class="per">ترخيص دائم · دفعة واحدة</div>
-          <ul><li class="">كل ما في Essentiel</li><li class="">البيع بالجملة: F10 والكرتونة وأسعار الجملة</li><li class="">المرتجعات والضمان بالرقم التسلسلي</li><li class="">التقارير والربح الشهري</li><li class="">النسخ السحابي المشفّر</li><li class="">عدة مستخدمين بصلاحيات دقيقة</li><li class="">ورشة الصيانة (SAV)</li><li class="">📱 تطبيق الهاتف ولوحة صاحب المحل</li><li class="no">البيع بالتقسيط</li></ul>
-          <a class="btn btn-wa wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Pro." href="#">اختر Pro</a>
+          <div class="price"><span class="ltr">35 000</span> <small>دج</small></div><div class="per">ترخيص دائم · دفعة واحدة</div>
+          <ul><li>كل ما في Essentiel</li><li>البيع بالجملة: F10 والكرتونة وأسعار الجملة</li><li>المرتجعات والضمان بالرقم التسلسلي</li><li>التقارير والربح الشهري</li><li>النسخ السحابي المشفّر</li><li>عدة مستخدمين بصلاحيات دقيقة</li><li>ورشة الصيانة (SAV)</li><li>📱 تطبيق الهاتف ولوحة صاحب المحل</li><li class="no">البيع بالتقسيط</li></ul>
+          <a class="btn btn-gold btn-block wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Pro." href="#">اختر Pro</a>
         </div>
-
         <div class="offer reveal">
           <h3>Facilité</h3><div class="who">للكهرومنزلي والأثاث وكل بيع بالتقسيط</div>
-          <div class="price"><span class="ltr">55 000</span> دج</div><div class="per">ترخيص دائم · دفعة واحدة</div>
-          <ul><li class="">كل ما في Pro</li><li class="">عقود التقسيط وجدول أقساط آلي</li><li class="">تنبيهات الأقساط المتأخرة</li><li class="">شيكات الضمان واقتطاعات CCP</li><li class="">تذكير الزبائن عبر واتساب</li><li class="">إمكانية الدفع على دفعتين</li></ul>
-          <a class="btn btn-ghost wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Facilité." href="#">اختر Facilité</a>
+          <div class="price"><span class="ltr">55 000</span> <small>دج</small></div><div class="per">ترخيص دائم · دفعة واحدة</div>
+          <ul><li>كل ما في Pro</li><li>عقود التقسيط وجدول أقساط آلي</li><li>تنبيهات الأقساط المتأخرة</li><li>شيكات الضمان واقتطاعات CCP</li><li>تذكير الزبائن عبر واتساب</li><li>إمكانية الدفع على دفعتين</li></ul>
+          <a class="btn btn-ghost btn-block wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Facilité." href="#">اختر Facilité</a>
         </div>
-
       </div>
       <div class="perks reveal">
         <span>🎁 تجربة مجانية 15 يومًا</span><span>🛠️ التثبيت والتدريب مشمولان</span><span>🔄 سنة أولى من الدعم والتحديثات مجانًا</span><span>⬆️ الترقية بدفع الفرق فقط</span><span>🖥️ جهاز إضافي بنصف السعر</span>
@@ -564,17 +666,18 @@
   </section>
 
   <!-- FAQ -->
-  <section id="faq" style="padding-top:20px">
+  <section id="faq" style="padding-top:30px">
     <div class="wrap">
-      <div class="sec-head reveal"><span class="kicker">أسئلة شائعة</span><h2>كل ما تريد معرفته</h2></div>
+      <div class="sec-head reveal"><span class="eyebrow">أسئلة شائعة</span><h2>كل ما تريد معرفته</h2></div>
       <div class="faq">
         <details class="reveal"><summary>هل يحتاج البرنامج إلى الإنترنت؟</summary><p>لا. يعمل SmartCaisse محليًا على حاسوبك. ويُستعمل الإنترنت فقط للنسخ السحابي والتحديثات.</p></details>
         <details class="reveal"><summary>ما الأجهزة التي أحتاجها؟</summary><p>حاسوب بنظام Windows يكفي للبدء. ويمكن إضافة قارئ باركود وطابعة تذاكر حرارية 80 مم وطابعة A4.</p></details>
         <details class="reveal"><summary>ماذا يحدث لبياناتي إذا تعطّل الحاسوب؟</summary><p>يحفظ البرنامج نسخة احتياطية كل يوم، ويمكنه رفع نسخة مشفّرة إلى Google Drive أو OneDrive أو إرسالها إليك على تيليغرام، فتسترجع كل شيء على حاسوب جديد. ويفحص البرنامج بياناته عند كل تشغيل، ويصلحها تلقائيًا من آخر نسخة سليمة إن لزم.</p></details>
         <details class="reveal"><summary>هل يعمل على حاسوب قديم بنظام Windows 7؟</summary><p>نعم. توجد نسخة خاصة لـ Windows 7 و8 و8.1 (32 و64 بت)، تجد رابطها في قسم التحميل، وتصلها التحديثات تلقائيًا مثل النسخة العادية.</p></details>
+        <details class="reveal"><summary>هل يعمل تطبيق الهاتف دون تثبيت؟</summary><p>نعم. في نسختي Pro وFacilité، شغّل «Application mobile» من البرنامج وامسح رمز QR بهاتفك وهو على Wi-Fi المحل، فتفتح شاشة البيع ولوحة صاحب المحل مباشرة في المتصفح.</p></details>
         <details class="reveal"><summary>هل يعمل مع الميزان الإلكتروني؟</summary><p>نعم. يقرأ البرنامج الباركود الذي يطبعه الميزان، بالوزن أو بالسعر، ويضيف المنتج إلى الفاتورة مباشرة. ويمكن إضافة شاشة ثانية يرى عليها الزبون ما يشتريه والمبلغ.</p></details>
         <details class="reveal"><summary>هل يمكن لكل بائع أن يملك حسابًا خاصًا؟</summary><p>نعم. حساب للمسيّر بكل الصلاحيات، وحساب لكل بائع بصلاحيات محدّدة. ويمكنك أن تحدّد لكل بائع بدقة ما يُسمح له به: التخفيض، وتسجيل الخسائر، وكل قائمة على حدة. والعمليات الحساسة، كالسحب من الصندوق، تتطلب موافقة المسيّر.</p></details>
-        <details class="reveal"><summary>ما الفرق بين النسخ الثلاث؟</summary><p><b>Essentiel</b>: البيع والمخزون والمشتريات والديون وغلق الصندوق. <b>Pro</b>: تضيف البيع بالجملة، والمرتجعات والضمان وورشة الصيانة، والتقارير والأرباح، والنسخ السحابي، وتعدّد المستخدمين. <b>Facilité</b>: تضيف البيع بالتقسيط والشيكات واقتطاعات CCP والتذكير عبر واتساب. الأسعار: 19 000 دج و35 000 دج و55 000 دج، ترخيصًا دائمًا يُدفع مرة واحدة. ويمكنك الترقية في أي وقت بدفع الفرق فقط، مع الاحتفاظ بكل بياناتك.</p></details>
+        <details class="reveal"><summary>ما الفرق بين النسخ الثلاث؟</summary><p><b>Essentiel</b>: البيع والمخزون والمشتريات والديون وغلق الصندوق. <b>Pro</b>: تضيف البيع بالجملة، والمرتجعات والضمان وورشة الصيانة، والتقارير والأرباح، والنسخ السحابي، وتعدّد المستخدمين، وتطبيق الهاتف. <b>Facilité</b>: تضيف البيع بالتقسيط والشيكات واقتطاعات CCP والتذكير عبر واتساب. الأسعار: 19 000 دج و35 000 دج و55 000 دج، ترخيصًا دائمًا يُدفع مرة واحدة. ويمكنك الترقية في أي وقت بدفع الفرق فقط، مع الاحتفاظ بكل بياناتك.</p></details>
         <details class="reveal"><summary>ظهرت نافذة «Windows a protégé votre ordinateur»، فهل البرنامج آمن؟</summary><p>نعم. تظهر هذه النافذة مع البرامج الحديثة التي لم يتعرّف عليها Windows بعد. اختر «Informations complémentaires» ثم «Exécuter quand même»، ونحن جاهزون لمساعدتك عبر واتساب.</p></details>
         <details class="reveal"><summary>كيف تعمل التجربة المجانية؟</summary><p>حمّل البرنامج وثبّته، ثم استخدمه 15 يومًا بكل مميزاته دون أي رخصة. وعندما تقرّر الشراء، اضغط «اشترِ الآن عبر واتساب» داخل البرنامج، فتصلك رخصة التفعيل وتبقى كل بياناتك.</p></details>
       </div>
@@ -583,23 +686,37 @@
 
   <!-- appel final -->
   <section class="final">
-    <div class="wrap reveal">
-      <h2>جاهز لتسيير محلّك باحترافية؟</h2>
-      <p class="lead" style="margin-inline:auto">ابدأ تجربتك المجانية الآن، أو تحدّث معنا لنرشدك إلى النسخة الأنسب لنشاطك.</p>
-      <a class="phone" href="tel:+213554761491">0554 76 14 91</a>
-      <div class="cta-row" style="justify-content:center">
-        <a class="btn btn-dl" href="#download">⬇ ابدأ التجربة المجانية</a>
-        <a class="btn btn-wa wa-link" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.4z"/></svg>تحدّث معنا على واتساب</a>
+    <div class="wrap">
+      <div class="final-box reveal">
+        <h2>جاهز لتسيير محلّك <span class="grad">باحترافية؟</span></h2>
+        <p class="lead">ابدأ تجربتك المجانية الآن، أو تحدّث معنا لنرشدك إلى النسخة الأنسب لنشاطك.</p>
+        <a class="phone" href="tel:+213554761491">0554 76 14 91</a>
+        <div class="cta-row">
+          <a class="btn btn-gold" href="#download">⬇ ابدأ التجربة المجانية</a>
+          <a class="btn btn-wa wa-link" href="#"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.4z"/></svg>تحدّث معنا على واتساب</a>
+        </div>
+        <div class="follow">تابعنا للنصائح والجديد · <span class="handle">@smartcaisse.dz</span></div>
+        <div style="margin-top:14px"><div class="social"><a href="https://www.facebook.com/smartcaisse.dz" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a><a href="https://www.instagram.com/smartcaisse.dz/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@smartcaisse.dz" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.1 1.6 3.6 3.8 3.8v3c-1.4.1-2.6-.3-3.8-1v6.2c0 3.6-3.3 6-6.7 5.1-3.6-1-4.9-5.6-2.3-8.2 1.3-1.3 3-1.7 4.6-1.4v3.1c-1-.3-2.2 0-2.8.9-.9 1.3-.1 3.3 1.6 3.4 1.3.1 2.4-.9 2.4-2.3V3z"/></svg></a></div></div>
       </div>
-      <div class="follow">تابعنا للنصائح والجديد · <span class="handle">@smartcaisse.dz</span></div>
-      <div style="margin-top:12px"><div class="social"><a href="https://www.facebook.com/smartcaisse.dz" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a><a href="https://www.instagram.com/smartcaisse.dz/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@smartcaisse.dz" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.1 1.6 3.6 3.8 3.8v3c-1.4.1-2.6-.3-3.8-1v6.2c0 3.6-3.3 6-6.7 5.1-3.6-1-4.9-5.6-2.3-8.2 1.3-1.3 3-1.7 4.6-1.4v3.1c-1-.3-2.2 0-2.8.9-.9 1.3-.1 3.3 1.6 3.4 1.3.1 2.4-.9 2.4-2.3V3z"/></svg></a></div></div>
     </div>
   </section>
 </main>
 
-<footer><div class="social"><a href="https://www.facebook.com/smartcaisse.dz" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.9v3h2.6V21z"/></svg></a><a href="https://www.instagram.com/smartcaisse.dz/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.tiktok.com/@smartcaisse.dz" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.5 3c.3 2.1 1.6 3.6 3.8 3.8v3c-1.4.1-2.6-.3-3.8-1v6.2c0 3.6-3.3 6-6.7 5.1-3.6-1-4.9-5.6-2.3-8.2 1.3-1.3 3-1.7 4.6-1.4v3.1c-1-.3-2.2 0-2.8.9-.9 1.3-.1 3.3 1.6 3.4 1.3.1 2.4-.9 2.4-2.3V3z"/></svg></a></div>© <span id="year"></span> SmartCaisse · نظام البيع والتسيير التجاري · صُنع في الجزائر</footer>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo_180.png" alt="" width="36" height="36" loading="lazy"><span>Smart<b>Caisse</b></span></a>
+    <span>© <span id="year"></span> SmartCaisse · نظام البيع والتسيير التجاري · صُنع في الجزائر</span>
+  </div>
+</footer>
 
 <a class="wa-float wa-link" href="#" aria-label="واتساب"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.1.3.7 1.1 1.4 1.8.9.8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.8-.9c.2-.2.3-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.4z"/></svg></a>
+
+<!-- barre d'action fixe sur téléphone -->
+<div class="mbar" id="mbar">
+  <a class="btn btn-gold pc-only" href="#download">⬇ جرّبه مجانًا</a>
+  <a class="btn btn-gold phone-only" data-send-link href="#">📩 رابط التحميل</a>
+  <a class="btn btn-wa wa-link" href="#">💬 واتساب</a>
+</div>
 
 <div class="modal" id="modal"><button aria-label="إغلاق" id="closeModal">✕</button><video id="modalVideo" controls playsinline></video></div>
 
@@ -623,16 +740,24 @@
     if (!name) { document.getElementById("helpName").focus(); return; }
     const text = `السلام عليكم، أنا ${name}${wilaya ? " من ولاية " + wilaya : ""}. أريد مساعدة في تثبيت SmartCaisse.`;
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    if (window.fbq) fbq("track", "Lead");
   });
-  // بعد الضغط على التحميل: رسالة قصيرة + حدث للبيكسل (إن وُضع المعرّف)
+  // بعد الضغط على التحميل: رسالة قصيرة + حدث للبيكسل
   document.querySelectorAll("[data-dl]").forEach(a => a.addEventListener("click", () => {
     const box = document.getElementById("afterDl"); if (box) box.hidden = false;
     if (window.fbq) fbq("trackCustom", "DownloadClick");
   }));
-  if (helpForm) helpForm.addEventListener("submit", () => { if (window.fbq) fbq("track", "Lead"); });
   document.getElementById("year").textContent = new Date().getFullYear();
 
-  // dessin des leçons
+  // onglets des fonctions
+  const tabs = document.querySelectorAll(".tab"), panels = document.querySelectorAll(".panel");
+  tabs.forEach(t => t.addEventListener("click", () => {
+    tabs.forEach(x => x.setAttribute("aria-selected", x === t ? "true" : "false"));
+    panels.forEach((p, i) => p.classList.toggle("on", i === +t.dataset.tab));
+    t.scrollIntoView({ block: "nearest", inline: "center", behavior: "smooth" });
+  }));
+
+  // leçons
   const lessons = [
     ["البيع السريع", "vente"], ["البيع بالجملة", "gros"], ["البيع بالتقسيط", "taksit"], ["غلق الصندوق", "c_ecart"],
     ["فاتورة الشراء والمخزون", "achat_drop"], ["الزبائن والديون", "clients"], ["المرتجعات والضمان", "retour"], ["حماية البيانات", "cloud"],
@@ -655,8 +780,15 @@
   document.addEventListener("keydown", e => { if (e.key === "Escape") closeVideo(); });
 
   // apparition au défilement
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
-  document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .12 });
+    document.querySelectorAll(".reveal, #stage").forEach(el => io.observe(el));
+  } else document.documentElement.classList.add("no-io"), document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+
+  // barre d'action sur téléphone : apparaît après le héros, se cache sur la section de téléchargement
+  const mbar = document.getElementById("mbar"), hero = document.querySelector(".hero"), dl = document.getElementById("download");
+  const upd = () => { const y = scrollY, h = hero.offsetHeight, d = dl.getBoundingClientRect(); mbar.classList.toggle("show", y > h * .6 && !(d.top < innerHeight && d.bottom > 0)); };
+  addEventListener("scroll", upd, { passive: true }); upd();
 </script>
 </body>
 </html>
