@@ -362,6 +362,21 @@
     .mbar .btn { flex: 1; padding: 12px 10px; font-size: .92rem; }
     body { padding-bottom: 76px; }
   }
+
+  /* ---------- offre de fin d'année ---------- */
+  .promo-bar { display: block; position: relative; z-index: 51; background: linear-gradient(90deg, #F59E0B, var(--gold), #FFD472); color: #1A1200; font-weight: 800; font-size: .95rem; text-align: center; padding: 9px 16px; }
+  .promo-bar[hidden], .promo-box[hidden], .promo-tag[hidden] { display: none; }
+  .promo-bar u { text-decoration: none; background: rgba(0,0,0,.12); padding: 2px 10px; border-radius: 999px; margin-inline-start: 8px; white-space: nowrap; }
+  .promo-box { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 22px; max-width: 860px; margin: -20px auto 40px; padding: 18px 24px; border-radius: 20px; border: 1px solid rgba(245,183,49,.45); background: linear-gradient(135deg, rgba(245,183,49,.14), rgba(245,183,49,.03)); }
+  .promo-box b { font-size: 1.1rem; }
+  .promo-box small { display: block; color: var(--soft); font-weight: 600; }
+  .cd { display: flex; gap: 8px; direction: rtl; }
+  .cd div { min-width: 64px; text-align: center; padding: 8px 6px; border-radius: 12px; background: rgba(0,0,0,.25); border: 1px solid var(--line2); }
+  .cd strong { display: block; font-size: 1.5rem; font-weight: 900; line-height: 1.1; color: var(--gold2); font-variant-numeric: tabular-nums; }
+  .cd span { font-size: .75rem; color: var(--soft); font-weight: 700; }
+  .offer .price del { display: block; font-size: 1.05rem; color: var(--mute); font-weight: 700; text-decoration-thickness: 2px; }
+  .promo-tag { display: inline-block; vertical-align: middle; margin-inline-start: 8px; padding: 3px 10px; border-radius: 999px; background: var(--red); color: #fff; font-size: .8rem; font-weight: 900; }
+  @media (max-width: 640px) { .promo-bar { font-size: .82rem; padding: 8px 10px; } .promo-bar u { display: inline-block; margin-top: 2px; } .promo-box { margin-top: -10px; padding: 16px; text-align: center; } .cd div { min-width: 56px; } .cd strong { font-size: 1.25rem; } }
 </style>
 <script>
   // Meta Pixel : يعمل فقط بعد وضع معرّف البيكسل هنا، ويبقى الموقع بلا تتبّع إن كان فارغًا
@@ -375,6 +390,7 @@
 <body>
 <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=475282675661445&amp;ev=PageView&amp;noscript=1"></noscript>
 
+<a class="promo-bar" id="promoBar" href="#offer" hidden>🎁 عرض نهاية السنة: تخفيض 20% على كل النسخ حتى 31 ديسمبر <u id="promoLeft"></u></a>
 <header>
   <div class="wrap">
     <a class="brand" href="#"><img src="img/logo_180.png" alt="SmartCaisse" width="36" height="36"><span>Smart<b>Caisse</b></span></a>
@@ -638,23 +654,27 @@
   <section id="offer">
     <div class="wrap">
       <div class="sec-head reveal"><span class="eyebrow">الأسعار</span><h2>نسخة لكل نشاط، <span class="grad">بسعر واضح</span></h2><p>ترخيص دائم تدفعه مرة واحدة. جرّب أي نسخة مجانًا لمدة 15 يومًا قبل أن تقرّر.</p></div>
+      <div class="promo-box reveal" id="promoBox" hidden>
+        <div><b>🎁 عرض نهاية السنة: تخفيض 20% على كل النسخ</b><small>ينتهي العرض يوم 31 ديسمبر 2026 على الساعة 23:59</small></div>
+        <div class="cd" aria-live="off"><div><strong id="cdD">0</strong><span>يوم</span></div><div><strong id="cdH">0</strong><span>ساعة</span></div><div><strong id="cdM">0</strong><span>دقيقة</span></div><div><strong id="cdS">0</strong><span>ثانية</span></div></div>
+      </div>
       <div class="offers">
         <div class="offer reveal">
           <h3>Essentiel</h3><div class="who">للمحلات الصغيرة: مواد غذائية، مكتبات، ملابس</div>
-          <div class="price"><span class="ltr">19 000</span> <small>دج</small></div><div class="per">ترخيص دائم · دفعة واحدة</div>
+          <div class="price" data-reg="19000"><span class="ltr">19 000</span> <small>دج</small></div><div class="per">ترخيص دائم · دفعة واحدة</div>
           <ul><li>البيع السريع بالباركود</li><li>المخزون والمشتريات والموردون</li><li>الزبائن والديون</li><li>غلق الصندوق وتقرير Z والمصاريف</li><li>النسخ الاحتياطي على الجهاز</li><li class="no">البيع بالجملة والتقارير</li><li class="no">تطبيق الهاتف</li><li class="no">البيع بالتقسيط</li></ul>
           <a class="btn btn-ghost btn-block wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Essentiel." href="#">اختر Essentiel</a>
         </div>
         <div class="offer main reveal">
           <span class="ribbon">ننصح بها لأغلب المحلات</span>
           <h3>Pro</h3><div class="who">للمحلات المتوسطة والجملة ونصف الجملة</div>
-          <div class="price"><span class="ltr">35 000</span> <small>دج</small></div><div class="per">ترخيص دائم · دفعة واحدة</div>
+          <div class="price" data-reg="35000"><span class="ltr">35 000</span> <small>دج</small></div><div class="per">ترخيص دائم · دفعة واحدة</div>
           <ul><li>كل ما في Essentiel</li><li>البيع بالجملة: F10 والكرتونة وأسعار الجملة</li><li>المرتجعات والضمان بالرقم التسلسلي</li><li>التقارير والربح الشهري</li><li>النسخ السحابي المشفّر</li><li>عدة مستخدمين بصلاحيات دقيقة</li><li>ورشة الصيانة (SAV)</li><li>📱 تطبيق الهاتف ولوحة صاحب المحل</li><li class="no">البيع بالتقسيط</li></ul>
           <a class="btn btn-gold btn-block wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Pro." href="#">اختر Pro</a>
         </div>
         <div class="offer reveal">
           <h3>Facilité</h3><div class="who">للكهرومنزلي والأثاث وكل بيع بالتقسيط</div>
-          <div class="price"><span class="ltr">55 000</span> <small>دج</small></div><div class="per">ترخيص دائم · دفعة واحدة</div>
+          <div class="price" data-reg="55000"><span class="ltr">55 000</span> <small>دج</small></div><div class="per">ترخيص دائم · دفعة واحدة</div>
           <ul><li>كل ما في Pro</li><li>عقود التقسيط وجدول أقساط آلي</li><li>تنبيهات الأقساط المتأخرة</li><li>شيكات الضمان واقتطاعات CCP</li><li>تذكير الزبائن عبر واتساب</li><li>إمكانية الدفع على دفعتين</li></ul>
           <a class="btn btn-ghost btn-block wa-link" data-msg="السلام عليكم، أودّ الحصول على SmartCaisse نسخة Facilité." href="#">اختر Facilité</a>
         </div>
@@ -720,6 +740,31 @@
 
 <div class="modal" id="modal"><button aria-label="إغلاق" id="closeModal">✕</button><video id="modalVideo" controls playsinline></video></div>
 
+<script>
+  // عرض نهاية السنة: يظهر تلقائيًا حتى 31 ديسمبر 2026 23:59 (توقيت الجزائر)، ثم يختفي وتعود الأسعار العادية وحدها
+  const PROMO_END = new Date("2026-12-31T23:59:59+01:00").getTime(), PROMO_PCT = 20;
+  const fmt = n => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, " ");
+  if (Date.now() < PROMO_END) {
+    document.getElementById("promoBar").hidden = false;
+    document.getElementById("promoBox").hidden = false;
+    document.querySelectorAll(".price[data-reg]").forEach(el => {
+      const reg = +el.dataset.reg, now = Math.round(reg * (100 - PROMO_PCT) / 100);
+      el.innerHTML = `<del><bdi dir="ltr">${fmt(reg)}</bdi> دج</del><span class="ltr">${fmt(now)}</span> <small>دج</small><bdi dir="ltr" class="promo-tag">−${PROMO_PCT}%</bdi>`;
+    });
+    document.querySelectorAll(".offer .wa-link[data-msg]").forEach(a => { a.dataset.msg = a.dataset.msg.replace(/\.$/, "") + " بعرض نهاية السنة (−20%)."; });
+    const pad = n => String(n).padStart(2, "0");
+    const tick = () => {
+      let t = Math.max(0, PROMO_END - Date.now());
+      if (!t) { location.reload(); return; }
+      const d = Math.floor(t / 864e5), h = Math.floor(t / 36e5) % 24, m = Math.floor(t / 6e4) % 60, s = Math.floor(t / 1e3) % 60;
+      document.getElementById("cdD").textContent = d; document.getElementById("cdH").textContent = pad(h);
+      document.getElementById("cdM").textContent = pad(m); document.getElementById("cdS").textContent = pad(s);
+      const days = d === 1 ? "يوم واحد" : d === 2 ? "يومين" : d <= 10 ? `${d} أيام` : `${d} يومًا`;
+      document.getElementById("promoLeft").textContent = d > 0 ? `ينتهي بعد ${days} و${h} ساعة` : `ينتهي بعد ${h} ساعة و${m} دقيقة`;
+    };
+    tick(); setInterval(tick, 1000);
+  }
+</script>
 <script>
   // numéro WhatsApp unique pour tous les boutons
   const WA = "213554761491";
