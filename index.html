@@ -746,7 +746,7 @@
   </section>
 
   <!-- النداء الأخير -->
-  <section class="final">
+  <section class="final" id="final">
     <div class="wrap">
       <h2>خلّي الكرّاس للحساب القديم.<br><span>والجديد، سجّلو في SmartCaisse.</span></h2>
       <p>جرّبو 15 يومًا في محلّك، والتثبيت وإدخال السلعة علينا، ومعاك ضمان 15 يومًا بعد الشراء. وإذا عندك سؤال، كلّمنا على واتساب ونقولولك واش هي النسخة اللي تليق بنشاطك.</p>
@@ -816,14 +816,33 @@
   // رمز المنشور في الرابط (?s=v1) يُضاف إلى رسالة واتساب، فنعرف أي منشور جلب التاجر
   const src = (new URLSearchParams(location.search).get("s") || "").replace(/[^a-z0-9-]/gi, "").slice(0, 12);
   const withSrc = t => src ? `${t}\n(رمز: ${src})` : t;
+
+  // Pixel Meta : événements standard (utilisables pour optimiser les publicités), une fois par action et par visite,
+  // avec l'endroit du bouton et le code de la publication. Les noms personnalisés restent pour garder l'historique.
+  const sent = new Set();
+  const place = el => el.closest("section[id]")?.id || (el.closest("#mbar") ? "barre_mobile" : el.classList.contains("wa-float") ? "flottant" : el.closest("footer") ? "pied" : "entete");
+  const track = (ev, params = {}, custom = false, key = ev) => {
+    if (!window.fbq || sent.has(key)) return;
+    sent.add(key);
+    fbq(custom ? "trackCustom" : "track", ev, Object.assign({ content_category: "SmartCaisse", source: src || "direct" }, params));
+  };
+  const promoOn = Date.now() < PROMO_END;
   document.querySelectorAll(".wa-link").forEach(a => {
     a.href = `https://wa.me/${WA}?text=${encodeURIComponent(withSrc(a.dataset.msg || "السلام عليكم، أودّ الاستفسار عن برنامج SmartCaisse."))}`; a.target = "_blank"; a.rel = "noopener";
-    a.addEventListener("click", () => { if (window.fbq) fbq("track", "Contact"); });
+    const priceEl = a.closest(".offer")?.querySelector(".price[data-reg]") || null;
+    a.addEventListener("click", () => {
+      if (priceEl) {
+        const reg = +priceEl.dataset.reg, value = promoOn ? Math.round(reg * (100 - PROMO_PCT) / 100) : reg;
+        const plan = (a.textContent.match(/Essentiel|Pro|Facilité/) || ["?"])[0];
+        track("InitiateCheckout", { content_name: plan, value, currency: "DZD", place: "offer" }, false, "ic-" + plan);
+      }
+      track("Contact", { content_name: place(a), place: place(a) });
+    });
   });
 
   // زر الهاتف: يفتح واتساب ليرسل الزائر رابط التحميل إلى نفسه، فيفتحه على الحاسوب
   const sendText = `رابط تحميل برنامج SmartCaisse للحاسوب (Windows)، افتحه من الحاسوب:\nhttps://smartcaisse-dz.github.io/${src ? "?s=" + src : ""}#download`;
-  document.querySelectorAll("[data-send-link]").forEach(a => { a.href = `https://wa.me/?text=${encodeURIComponent(sendText)}`; a.target = "_blank"; a.rel = "noopener"; a.addEventListener("click", () => { if (window.fbq) fbq("trackCustom", "SendLinkToPC"); }); });
+  document.querySelectorAll("[data-send-link]").forEach(a => { a.href = `https://wa.me/?text=${encodeURIComponent(sendText)}`; a.target = "_blank"; a.rel = "noopener"; a.addEventListener("click", () => track("SendLinkToPC", { place: place(a) }, true)); });
 
   // نموذج المساعدة في التثبيت: يفتح واتساب برسالة فيها الاسم والولاية (لا يُحفظ شيء في الموقع)
   document.getElementById("helpForm").addEventListener("submit", e => {
@@ -834,12 +853,20 @@
     if (!name) { document.getElementById("helpName").focus(); return; }
     const text = `السلام عليكم، أنا ${name}${wilaya ? " من ولاية " + wilaya : ""}. أريد مساعدة في تثبيت SmartCaisse.`;
     window.open(`https://wa.me/${WA}?text=${encodeURIComponent(withSrc(text))}`, "_blank", "noopener");
-    if (window.fbq) fbq("track", "Lead");
+    track("Lead", { content_name: "aide_installation", wilaya: wilaya.slice(0, 30) });
   });
   document.querySelectorAll("[data-dl]").forEach(a => a.addEventListener("click", () => {
     document.getElementById("afterDl").hidden = false;
-    if (window.fbq) fbq("trackCustom", "DownloadClick");
+    const win7 = /Win7/.test(a.href);
+    track("StartTrial", { content_name: win7 ? "Windows 7-8.1" : "Windows 10-11", value: 0, currency: "DZD", predicted_ltv: 35000 }, false);
+    track("DownloadClick", { place: place(a), windows: win7 ? "7" : "10" }, true);
   }));
+  // a vu les prix (pour les audiences de reciblage)
+  if ("IntersectionObserver" in window) {
+    const off = document.getElementById("offer");
+    const io2 = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { track("ViewContent", { content_name: "prix", content_type: "product" }); io2.disconnect(); } }, { threshold: .35 });
+    if (off) io2.observe(off);
+  }
   document.getElementById("year").textContent = new Date().getFullYear();
 
   // الكرّاس: تُشطب الأسطر عند الوصول إليها (المحتوى ظاهر دائمًا، الشطب حركة فقط)
